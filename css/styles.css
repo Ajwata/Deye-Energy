@@ -8,6 +8,7 @@
   --color-highlight: #f59e0b;
   --color-highlight-dark: #d97706;
   --color-success: #16a34a;
+  --color-sale: #c61f26;
 
   --color-bg: #f7f8fb;
   --color-card: #ffffff;
@@ -284,6 +285,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .product-meta{ font-size:.85rem; color: var(--color-muted); margin-bottom: 14px; }
 .product-foot{ margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .product-price{ font-family: var(--font-display); font-weight:800; font-size:1.25rem; color: var(--color-primary); }
+.product-price--sale{ color: var(--color-sale); }
+.product-price-box{ display:flex; flex-direction:column; gap:2px; }
+.product-price-old{ font-size:.85rem; color: var(--color-muted); text-decoration: line-through; }
+.sale-badge{
+  align-self:flex-start; display:inline-flex; align-items:center; font-family: var(--font-display); font-weight:700;
+  font-size:.72rem; letter-spacing:.02em; color: var(--color-highlight-dark); background: #fef3e0;
+  border:1px solid #fbdba3; padding: .3em .75em; border-radius:999px; margin-bottom: 4px;
+}
 
 /* Assortment */
 .assortment{
