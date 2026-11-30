@@ -104,17 +104,16 @@
     });
   }
 
-  // Product photo thumbnails: clicking one shows it as the card's main photo
-  document.querySelectorAll('.product-gallery').forEach(function (gallery) {
-    var mainPhoto = gallery.querySelector('.product-photo');
-    var thumbs = gallery.querySelectorAll('.product-thumb');
-    thumbs.forEach(function (thumb) {
-      thumb.addEventListener('click', function () {
-        mainPhoto.src = thumb.getAttribute('data-photo');
-        thumbs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === thumb)); });
+  // Product cards with a second photo: on touch screens a tap on the photo switches it
+  // (with a mouse the second photo is shown on hover, see .product-photo--alt in styles.css)
+  if (!window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.product-photo--alt').forEach(function (altPhoto) {
+      var gallery = altPhoto.parentElement;
+      gallery.addEventListener('click', function () {
+        gallery.classList.toggle('show-alt');
       });
     });
-  });
+  }
 
   // Order form modal ("Замовити" / "Замовити комплект" buttons)
   var orderModal = document.getElementById('order-modal');
