@@ -104,6 +104,18 @@
     });
   }
 
+  // Product photo thumbnails: clicking one shows it as the card's main photo
+  document.querySelectorAll('.product-gallery').forEach(function (gallery) {
+    var mainPhoto = gallery.querySelector('.product-photo');
+    var thumbs = gallery.querySelectorAll('.product-thumb');
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        mainPhoto.src = thumb.getAttribute('data-photo');
+        thumbs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === thumb)); });
+      });
+    });
+  });
+
   // Order form modal ("Замовити" / "Замовити комплект" buttons)
   var orderModal = document.getElementById('order-modal');
   if (orderModal) {
