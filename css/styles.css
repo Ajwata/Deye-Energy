@@ -280,6 +280,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .product-gallery{ position:relative; background:#fff; border-bottom:1px solid var(--color-border); }
 .product-photo{ width:100%; aspect-ratio: 4/3; object-fit: contain; background:#fff; padding: 20px; }
 .product-photo--wide{ object-fit: cover; } /* low, wide product: crop the empty space above and below it */
+/* Desktop, four cards in a row: square photo area, so the products look bigger */
+@media (min-width: 1025px){
+  .product-photo{ aspect-ratio: 1; padding: 12px; }
+}
 /* Second photo: shown on hover, or by tapping the photo on touch screens (js/main.js) */
 .product-photo--alt{ position:absolute; inset:0; opacity:0; transition: opacity var(--transition); }
 .product-gallery.show-alt .product-photo--alt{ opacity:1; }
