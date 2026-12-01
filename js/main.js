@@ -115,6 +115,23 @@
     });
   }
 
+  // Full product descriptions ("Повний опис" buttons open a <dialog>)
+  document.querySelectorAll('[data-dialog-open]').forEach(function (btn) {
+    var dialog = document.getElementById(btn.getAttribute('data-dialog-open'));
+    btn.addEventListener('click', function () {
+      dialog.showModal();
+      dialog.querySelector('.product-dialog-body').scrollTop = 0;
+    });
+  });
+  document.querySelectorAll('.product-dialog').forEach(function (dialog) {
+    dialog.querySelector('.product-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close(); // click outside the panel
+    });
+    // The description must close before the order form opens, so keep this above the order form code
+    dialog.querySelector('[data-order-open]').addEventListener('click', function () { dialog.close(); });
+  });
+
   // Order form modal ("Замовити" / "Замовити комплект" buttons)
   var orderModal = document.getElementById('order-modal');
   if (orderModal) {
