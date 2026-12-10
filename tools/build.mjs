@@ -80,7 +80,21 @@ const ICONS = {
   card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
 };
 
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230c3ba3'/%3E%3Cpath d='M55 15 L30 58 H48 L42 85 L72 40 H52 Z' fill='white'/%3E%3C/svg%3E";
+// Store logo: a leaf with a lightning bolt + "Pure Energy" set in the site font. Deliberately unlike the
+// DEYE trademark (no DEYE font, colours or name): the shop is not an official DEYE representative.
+const MARK_PATHS = '<path d="M4 22C4 12 12 4 22 4h22v22c0 10-8 18-18 18H4z" fill="#16a34a"/><path d="M27.5 9 14 27h9.5L20 39l14-19h-9.5z" fill="#fff"/>';
+const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${MARK_PATHS}</svg>`);
+const BRAND_INNER = `<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">${MARK_PATHS}</svg>
+      <span class="brand-name">Pure<span>Energy</span></span>`;
+
+const DISCLAIMER = `${SITE.name} — незалежний інтернет-магазин і не є офіційним представником, дистриб'ютором або сервісним центром DEYE. Торговельна марка DEYE, назви моделей і зображення продукції належать їхнім правовласникам і використовуються лише для позначення товарів, які ми продаємо.`;
+
+// prefix: '' on index.html, '/' elsewhere
+function brand(prefix) {
+  return `<a href="${prefix ? '/' : '#top'}" class="brand" aria-label="${SITE.name} — на головну">
+      ${BRAND_INNER}
+    </a>`;
+}
 
 const PIXEL = `<!-- Meta (Facebook) Pixel -->
 <script>
@@ -97,13 +111,10 @@ const PIXEL = `<!-- Meta (Facebook) Pixel -->
 
 // prefix: '' on index.html (relative links, in-page anchors), '/' on every other page
 function header(prefix) {
-  const home = prefix ? '/' : '#top';
   const anchor = prefix ? '/' : '';
   return `<header class="site-header" id="top">
   <div class="container header-inner">
-    <a href="${home}" class="brand" aria-label="Deye Energy Store — на головну">
-      <img src="${prefix}img/logo/logo-cropped.png" alt="Deye Energy Store" class="brand-logo">
-    </a>
+    ${brand(prefix)}
 
     <nav class="main-nav" id="main-nav" aria-label="Основна навігація">
       <a href="${anchor}#products">Товари</a>
@@ -140,7 +151,9 @@ function footer(prefix) {
   return `<footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <img src="${prefix}img/logo/logo-cropped.png" alt="Deye Energy Store" class="footer-logo">
+      <a href="${prefix || '#top'}" class="brand brand-footer" aria-label="${SITE.name} — на головну">
+        ${BRAND_INNER}
+      </a>
       <p>Резервне живлення та енергонезалежність по всій Україні.</p>
     </div>
     <nav class="footer-links" aria-label="Покупцям">
@@ -151,17 +164,17 @@ function footer(prefix) {
     </nav>
     <div class="footer-contacts">
       <a href="tel:${PHONE_TEL}">📞 ${PHONE_TEXT}</a>
-      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener">Telegram-канал Deye Energy Store</a>
+      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener">Наш Telegram-канал</a>
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© <span id="year"></span> Deye Energy Store. Усі права захищені.</p>
-    <p><a href="${prefix}privacy.html">Політика конфіденційності</a></p>
+    <p>© <span id="year"></span> ${SITE.name}. Усі права захищені. <a href="${prefix}privacy.html">Політика конфіденційності</a></p>
+    <p class="footer-disclaimer">${DISCLAIMER}</p>
   </div>
 </footer>`;
 }
 
-function page({ title, description, canonicalPath, bodyClass, body, head = '', noindex = false, ogImage = 'img/logo/logo-cropped.png', scripts = [] }) {
+function page({ title, description, canonicalPath, bodyClass, body, head = '', noindex = false, ogImage = 'img/logo/pure-energy-og.png', scripts = [] }) {
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -394,6 +407,11 @@ const pending = [];
 
 function setOutput(rel, content) { outputs.set(rel, content); }
 
+function withFavicon(html) {
+  if (!/<link rel="icon" href="[^"]*">/.test(html)) throw new Error('No favicon link to update');
+  return html.replace(/<link rel="icon" href="[^"]*">/, () => `<link rel="icon" href="${FAVICON}">`);
+}
+
 function replaceBetween(source, name, content) {
   const start = `<!-- BUILD:${name} -->`;
   const end = `<!-- /BUILD:${name} -->`;
@@ -408,13 +426,20 @@ let index = readText('index.html');
 index = replaceBetween(index, 'HEADER', header(''));
 index = replaceBetween(index, 'PRODUCTS', products.map(productCard).join('\n\n'));
 index = replaceBetween(index, 'FOOTER', footer(''));
-setOutput('index.html', index);
+setOutput('index.html', withFavicon(index));
+
+for (const rel of ['privacy.html', '404.html']) {
+  let html = readText(rel);
+  html = replaceBetween(html, 'BRAND', brand('/'));
+  html = replaceBetween(html, 'FOOTER', footer('/'));
+  setOutput(rel, withFavicon(html));
+}
 
 for (const p of products) setOutput(`product/${p.slug}/index.html`, productPage(p));
 
 setOutput('cart.html', page({
   title: `Кошик | ${SITE.name}`,
-  description: 'Кошик і оформлення замовлення в Deye Energy Store.',
+  description: `Кошик і оформлення замовлення в інтернет-магазині ${SITE.name}.`,
   canonicalPath: 'cart.html',
   bodyClass: 'cart-page-body',
   body: readText('src/pages/cart.html').replace(/\{\{DEPOSIT\}\}/g, groupDigits(DEPOSIT_UAH, '&nbsp;') + '&nbsp;грн'),
@@ -427,7 +452,9 @@ setOutput('dostavka-oplata.html', page({
   description: 'Доставка Новою поштою по всій Україні, оплата післяплатою або переказом на рахунок ФОП, повернення протягом 14 днів, гарантія виробника 5 років.',
   canonicalPath: 'dostavka-oplata.html',
   bodyClass: 'legal-page',
-  body: readText('src/pages/dostavka-oplata.html').replace(/\{\{DEPOSIT\}\}/g, groupDigits(DEPOSIT_UAH, '&nbsp;') + '&nbsp;грн'),
+  body: readText('src/pages/dostavka-oplata.html')
+    .replace(/\{\{DEPOSIT\}\}/g, groupDigits(DEPOSIT_UAH, '&nbsp;') + '&nbsp;грн')
+    .replace('{{DISCLAIMER}}', DISCLAIMER),
 }));
 
 const catalogJs = {

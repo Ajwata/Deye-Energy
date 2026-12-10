@@ -1,7 +1,7 @@
 {
   "_readme": "Каталог товарів. Ціни вказуються в доларах (priceUsd, oldPriceUsd). Гривневі ціни на сайті та у фіді Hotline рахує tools/build.mjs за курсом із src/rate.json. Після зміни запустіть: node tools/build.mjs",
   "site": {
-    "name": "Deye Energy Store",
+    "name": "Pure Energy",
     "url": "https://deye-energy.online",
     "hotlineFirmId": "43787",
     "roundTo": 100

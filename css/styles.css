@@ -112,12 +112,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .header-inner{
   display:flex; align-items:center; gap: 24px; padding: 12px 24px; min-height: 72px;
 }
-.brand{ display:flex; align-items:center; flex-shrink:0; }
-.brand-logo{ height: 44px; width:auto; }
+.brand{ display:flex; align-items:center; gap:10px; flex-shrink:0; color: var(--color-text); text-decoration:none; }
+.brand-mark{ width:38px; height:38px; flex-shrink:0; }
+.brand-name{ font-family: var(--font-display); font-weight:800; font-size:1.35rem; line-height:1; letter-spacing:-.02em; white-space:nowrap; }
+.brand-name span{ color: var(--color-success); font-weight:600; margin-left:.2em; }
 
-.main-nav{ display:flex; gap: 28px; margin-left: auto; }
+.main-nav{ display:flex; gap: 22px; margin-left: auto; }
 .main-nav a{
-  font-family: var(--font-display); font-weight:500; font-size: .95rem; color: var(--color-text);
+  font-family: var(--font-display); font-weight:500; font-size: .95rem; color: var(--color-text); white-space:nowrap;
   position:relative; padding: 4px 0; transition: color var(--transition);
 }
 .main-nav a:hover{ color: var(--color-primary); }
@@ -665,7 +667,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   background: linear-gradient(90deg, var(--color-accent), var(--color-highlight), var(--color-primary));
 }
 .footer-inner{ display:flex; justify-content:space-between; align-items:flex-start; gap: 32px; flex-wrap:wrap; padding-bottom: 28px; border-bottom: 1px solid var(--color-dark-border); }
-.footer-logo{ height:64px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+.brand-footer{ color:#fff; margin-bottom: 16px; }
+.brand-footer .brand-mark{ width:46px; height:46px; }
+.brand-footer .brand-name{ font-size:1.6rem; }
+.brand-footer .brand-name span{ color:#4ade80; }
+.footer-disclaimer{ margin: 10px 0 0; max-width: 860px; font-size:.78rem; line-height:1.5; opacity:.85; }
 .footer-brand p{ max-width: 320px; font-size:.9rem; margin:0; }
 .footer-contacts{ display:flex; flex-direction:column; gap:10px; font-weight:600; }
 .footer-contacts a:hover{ color:#fff; }
@@ -720,6 +726,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 }
 
 /* Six menu items + phone + Telegram + cart need ~1100px; below that the menu goes behind the button */
+/* the full menu plus the phone number no longer fit next to the logo */
+@media (max-width: 1200px){
+  .header-cta .header-phone{ display:none; }
+}
+
 @media (max-width: 1100px){
   .main-nav{ display:none; }
   .header-cta .header-phone{ display:none; }
@@ -739,7 +750,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 /* Narrow phones: Telegram becomes an icon button so logo, Telegram, cart and menu fit in one row */
 @media (max-width: 420px){
   .header-inner{ gap: 12px; padding-left: 16px; padding-right: 16px; }
-  .brand-logo{ height: 38px; }
+  .brand{ gap:8px; }
+  .brand-mark{ width:34px; height:34px; }
+  .brand-name{ font-size:1.05rem; }
+  .brand-name span{ display:block; margin-left:0; margin-top:2px; }
   .header-cta{ gap: 8px; }
   .header-telegram{ padding: 0; width: 40px; height: 40px; border-radius: 50%; }
   .header-telegram span{ display:none; }
