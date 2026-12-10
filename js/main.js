@@ -4,65 +4,23 @@
   // ===================================================================
   // Where requests (order form) and orders (cart) are delivered.
   //
-  // ORDER_ENDPOINT is the Cloudflare Worker from cloudflare-worker/ — it
-  // keeps the Telegram bot token secret. Once the Worker is deployed, put
-  // its URL here and DELETE the two TELEGRAM_* lines below.
-  //
-  // While ORDER_ENDPOINT is empty the site falls back to calling Telegram
-  // straight from the browser, which exposes the bot token to anyone who
-  // reads this file (spammers have already used it).
+  // The endpoint is cloudflare-worker/worker.js, deployed as the Cloudflare
+  // Pages project "deye-orders" (as _worker.js). It checks the data, formats
+  // the message and sends it to the Telegram group. The bot token is stored
+  // only there, as a secret — never put it in this file.
+  // (*.workers.dev did not open from a Ukrainian home network, pages.dev did.)
   // ===================================================================
-  var ORDER_ENDPOINT = '';
-  var TELEGRAM_BOT_TOKEN = '8951364593:AAGViIz0fjWeA0kVLhABXx5zsbGnwGVR2W0';
-  var TELEGRAM_CHAT_ID = '-1004477597956';
-
-  function groupUah(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
-  }
-
-  // Same text as in cloudflare-worker/worker.js (formatMessage) — keep the two in sync
-  function formatMessage(p) {
-    if (p.type === 'order') {
-      var lines = [
-        '🛒 Нове замовлення з сайту № ' + p.orderId,
-        "Ім'я: " + p.name,
-        'Телефон: ' + p.phone,
-        'Доставка: Нова пошта — ' + p.city + ', ' + p.branch,
-        'Оплата: ' + (p.payment === 'cod'
-          ? 'післяплата, завдаток ' + groupUah(p.depositUah)
-          : 'переказ на рахунок ФОП'),
-        'Товари:'
-      ];
-      p.items.forEach(function (it) {
-        lines.push('• ' + it.name + ' ' + it.model + ' × ' + it.qty + ' — ' + groupUah(it.priceUah * it.qty));
-      });
-      lines.push('Разом: ' + groupUah(p.totalUah));
-      if (p.comment) lines.push('Коментар: ' + p.comment);
-      return lines.join('\n');
-    }
-    return '🛒 Нова заявка з сайту\n' +
-      "Ім'я: " + p.name + '\n' +
-      'Телефон: ' + p.phone + '\n' +
-      'Товар: ' + (p.product || '—');
-  }
+  var ORDER_ENDPOINT = 'https://deye-orders.pages.dev/';
 
   // Resolves when the message reached Telegram, rejects otherwise
   function sendOrder(payload) {
-    var request = ORDER_ENDPOINT
-      ? fetch(ORDER_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      })
-      : fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: formatMessage(payload) })
-      });
-    return request.then(function (res) {
+    return fetch(ORDER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
       if (!res.ok) {
-        // Visible in DevTools -> Console. Telegram answers "group migrated to supergroup"
-        // with a new chat id when the group's settings change.
+        // Visible in DevTools -> Console: {"ok":false,"error":"..."} from the endpoint
         res.text().then(function (body) { console.error('Order delivery failed:', res.status, body); }).catch(function () {});
         throw new Error('Order delivery failed');
       }

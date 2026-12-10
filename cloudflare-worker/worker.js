@@ -1,10 +1,10 @@
-// Cloudflare Worker: receives requests and orders from deye-energy.online and forwards them
-// to the Telegram group. The bot token lives only here (as a secret), never in the site's code.
+// Receives requests and orders from deye-energy.online and forwards them to the Telegram group.
+// The bot token lives only in Cloudflare (as a secret), never in the site's code.
 //
-// Settings → Variables and Secrets:
+// Deployed as _worker.js of the Cloudflare Pages project "deye-orders" (https://deye-orders.pages.dev/),
+// see README.md for how to redeploy. Settings → Variables and secrets (Production):
 //   TELEGRAM_BOT_TOKEN — type "Secret", the token from @BotFather
 //   TELEGRAM_CHAT_ID   — type "Text", the group id (e.g. -1004477597956)
-// Setup steps: see README.md next to this file.
 
 const ALLOWED_ORIGINS = ['https://deye-energy.online', 'https://www.deye-energy.online'];
 const DEPOSIT_UAH = 2000;
@@ -121,7 +121,7 @@ function groupUah(n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
 }
 
-// Same text as formatMessage() in js/main.js — keep the two in sync
+// Text of the Telegram message for a request (from the order form) or an order (from the cart)
 function formatMessage(p) {
   if (p.type === 'order') {
     const lines = [
