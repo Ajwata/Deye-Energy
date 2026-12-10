@@ -182,7 +182,7 @@ function page({ title, description, canonicalPath, bodyClass, body, head = '', n
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0b1f16">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${abs(canonicalPath)}">
 
 <meta property="og:type" content="website">
