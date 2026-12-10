@@ -67,6 +67,7 @@ for (const p of products) {
   if (!/^[0-9A-Za-z_-]{1,20}$/.test(p.feedId)) throw new Error('Bad feedId for ' + p.slug);
   if (!catalog.categories.some((c) => c.id === p.category)) throw new Error('Unknown category for ' + p.slug);
   if (p.oldPriceUah !== null && p.oldPriceUah <= p.priceUah) throw new Error('Old price is not higher than the price for ' + p.slug);
+  if (!(p.weightKg > 0)) throw new Error('weightKg is missing for ' + p.slug + ' (needed to hide Nova Poshta branches that cannot take it)');
 }
 
 // ---------------------------------------------------------------- shared page parts
@@ -160,7 +161,7 @@ function footer(prefix) {
 </footer>`;
 }
 
-function page({ title, description, canonicalPath, bodyClass, body, head = '', noindex = false, ogImage = 'img/logo/logo-cropped.png' }) {
+function page({ title, description, canonicalPath, bodyClass, body, head = '', noindex = false, ogImage = 'img/logo/logo-cropped.png', scripts = [] }) {
   return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -203,7 +204,7 @@ ${footer('/')}
 <script src="/js/catalog.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/cart.js"></script>
-</body>
+${scripts.map((src) => `<script src="${src}"></script>\n`).join('')}</body>
 </html>
 `;
 }
@@ -418,6 +419,7 @@ setOutput('cart.html', page({
   bodyClass: 'cart-page-body',
   body: readText('src/pages/cart.html').replace(/\{\{DEPOSIT\}\}/g, groupDigits(DEPOSIT_UAH, '&nbsp;') + '&nbsp;грн'),
   noindex: true,
+  scripts: ['/js/novaposhta.js'],
 }));
 
 setOutput('dostavka-oplata.html', page({
@@ -435,6 +437,7 @@ const catalogJs = {
     name: p.name,
     model: p.model,
     priceUah: p.priceUah,
+    weightKg: p.weightKg,
     photo: '/' + p.photos[0].src,
     url: '/' + productPath(p),
   }])),

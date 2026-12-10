@@ -118,14 +118,21 @@
             <input type="tel" name="phone" autocomplete="tel-national" required placeholder="0XX XXX XX XX" inputmode="numeric" maxlength="20">
           </div>
         </label>
-        <label class="order-field">
-          <span>Місто або населений пункт</span>
-          <input type="text" name="city" autocomplete="address-level2" required maxlength="100">
-        </label>
-        <label class="order-field">
-          <span>Відділення Нової пошти</span>
-          <input type="text" name="branch" required placeholder="Номер або адреса відділення" maxlength="150">
-        </label>
+        <div class="order-field">
+          <label for="checkout-city">Місто або населений пункт</label>
+          <div class="np-combo">
+            <input type="text" id="checkout-city" name="city" required maxlength="100" placeholder="Почніть вводити назву" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="np-city-list">
+            <ul class="np-list" id="np-city-list" role="listbox" aria-label="Населені пункти" hidden></ul>
+          </div>
+        </div>
+        <div class="order-field">
+          <label for="checkout-branch">Відділення Нової пошти</label>
+          <div class="np-combo">
+            <input type="text" id="checkout-branch" name="branch" required maxlength="150" placeholder="Номер або адреса відділення" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="np-branch-list" aria-describedby="np-branch-hint">
+            <ul class="np-list" id="np-branch-list" role="listbox" aria-label="Відділення" hidden></ul>
+          </div>
+          <small class="order-field-hint" id="np-branch-hint" hidden></small>
+        </div>
 
         <fieldset class="checkout-payment">
           <legend>Спосіб оплати</legend>
@@ -204,5 +211,6 @@
 <script src="/js/catalog.js"></script>
 <script src="/js/main.js"></script>
 <script src="/js/cart.js"></script>
+<script src="/js/novaposhta.js"></script>
 </body>
 </html>

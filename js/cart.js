@@ -33,6 +33,21 @@
     return Object.keys(cart).reduce(function (sum, slug) { return sum + products[slug].priceUah * cart[slug]; }, 0);
   }
 
+  // Heaviest single unit and total weight of the cart, kg. js/novaposhta.js uses it to hide
+  // branches and parcel lockers that would not accept the parcel.
+  function cartWeight() {
+    var cart = readCart();
+    var heaviest = 0;
+    var total = 0;
+    Object.keys(cart).forEach(function (slug) {
+      var kg = products[slug].weightKg || 0;
+      heaviest = Math.max(heaviest, kg);
+      total += kg * cart[slug];
+    });
+    return { heaviest: heaviest, total: total, units: cartCount(cart) };
+  }
+  window.DeyeCart = { weight: cartWeight };
+
   function formatUah(n) {
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
   }
@@ -215,7 +230,9 @@
     var payment = field('payment').value; // RadioNodeList
     var comment = field('comment').value.trim();
 
-    if (!name || !phoneLocal || !city || !branch) {
+    // city and branch must be picked from the Nova Poshta lists (js/novaposhta.js), unless the lists failed to load
+    var deliveryProblem = window.DeyeNovaPoshta ? window.DeyeNovaPoshta.problem() : null;
+    if (!name || !phoneLocal || (!deliveryProblem && (!city || !branch))) {
       showError("Будь ласка, заповніть ім'я, телефон, місто та відділення Нової пошти.");
       return;
     }
@@ -223,6 +240,11 @@
     if (digits.length < 9 || digits.length > 12) {
       showError('Перевірте номер телефону.');
       field('phone').focus();
+      return;
+    }
+    if (deliveryProblem) {
+      showError(deliveryProblem.message);
+      deliveryProblem.input.focus();
       return;
     }
     if (!field('agree').checked) {

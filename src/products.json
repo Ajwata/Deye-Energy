@@ -25,6 +25,7 @@
       "oldPriceUsd": 870,
       "stock": "В наявності",
       "warrantyMonths": 60,
+      "weightKg": 15.6,
       "photos": [
         { "src": "img/inverter-sun-6k-1.jpg", "alt": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2" },
         { "src": "img/inverter-sun-6k-2.jpg", "alt": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2, вигляд спереду" }
@@ -44,6 +45,7 @@
       "oldPriceUsd": 850,
       "stock": "В наявності",
       "warrantyMonths": 60,
+      "weightKg": 44,
       "photos": [
         { "src": "img/battery-se-f5pro-1.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C" },
         { "src": "img/battery-se-f5pro-2.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C, вигляд спереду" }
@@ -63,6 +65,7 @@
       "oldPriceUsd": 850,
       "stock": "В наявності",
       "warrantyMonths": 60,
+      "weightKg": 45,
       "photos": [
         { "src": "img/battery-se-g51-pro.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B", "wide": true }
       ]
@@ -81,6 +84,7 @@
       "oldPriceUsd": 1900,
       "stock": "В наявності",
       "warrantyMonths": 60,
+      "weightKg": 109,
       "photos": [
         { "src": "img/battery-se-f16.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C" }
       ]

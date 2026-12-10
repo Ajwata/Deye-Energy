@@ -7,6 +7,7 @@ window.DEYE_CATALOG = {
       "name": "Гібридний інвертор DEYE 6 кВт",
       "model": "SUN-6K-SG06LP1-EU-BM2",
       "priceUah": 36500,
+      "weightKg": 15.6,
       "photo": "/img/inverter-sun-6k-1.jpg",
       "url": "/product/deye-sun-6k-sg06lp1-eu-bm2/"
     },
@@ -14,6 +15,7 @@ window.DEYE_CATALOG = {
       "name": "Акумуляторна батарея DEYE 5,1 кВт·год",
       "model": "SE-F5 Pro-C",
       "priceUah": 36500,
+      "weightKg": 44,
       "photo": "/img/battery-se-f5pro-1.jpg",
       "url": "/product/deye-se-f5-pro-c/"
     },
@@ -21,6 +23,7 @@ window.DEYE_CATALOG = {
       "name": "Акумуляторна батарея DEYE 5,1 кВт·год",
       "model": "SE-G5.1 Pro-B",
       "priceUah": 36500,
+      "weightKg": 45,
       "photo": "/img/battery-se-g51-pro.jpg",
       "url": "/product/deye-se-g5-1-pro-b/"
     },
@@ -28,6 +31,7 @@ window.DEYE_CATALOG = {
       "name": "Акумуляторна батарея DEYE 16 кВт·год",
       "model": "SE-F16-C",
       "priceUah": 84400,
+      "weightKg": 109,
       "photo": "/img/battery-se-f16.jpg",
       "url": "/product/deye-se-f16-c/"
     }
