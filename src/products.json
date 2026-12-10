@@ -1,0 +1,89 @@
+{
+  "_readme": "Каталог товарів. Ціни вказуються в доларах (priceUsd, oldPriceUsd). Гривневі ціни на сайті та у фіді Hotline рахує tools/build.mjs за курсом із src/rate.json. Після зміни запустіть: node tools/build.mjs",
+  "site": {
+    "name": "Deye Energy Store",
+    "url": "https://deye-energy.online",
+    "hotlineFirmId": "",
+    "roundTo": 100
+  },
+  "categories": [
+    { "id": "inverters", "feedId": 1, "hotlineName": "Інвертори" },
+    { "id": "batteries", "feedId": 2, "hotlineName": "Акумулятори для ДБЖ та інверторів" }
+  ],
+  "products": [
+    {
+      "slug": "deye-sun-6k-sg06lp1-eu-bm2",
+      "feedId": "101",
+      "category": "inverters",
+      "vendor": "DEYE",
+      "model": "SUN-6K-SG06LP1-EU-BM2",
+      "name": "Гібридний інвертор DEYE 6 кВт",
+      "cardTitle": "Гібридний інвертор<br>DEYE 6&nbsp;кВт",
+      "subtitle": "Низьковольтний однофазний",
+      "fullName": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2",
+      "priceUsd": 800,
+      "oldPriceUsd": 870,
+      "stock": "В наявності",
+      "warrantyMonths": 60,
+      "photos": [
+        { "src": "img/inverter-sun-6k-1.jpg", "alt": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2" },
+        { "src": "img/inverter-sun-6k-2.jpg", "alt": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2, вигляд спереду" }
+      ]
+    },
+    {
+      "slug": "deye-se-f5-pro-c",
+      "feedId": "102",
+      "category": "batteries",
+      "vendor": "DEYE",
+      "model": "SE-F5 Pro-C",
+      "name": "Акумуляторна батарея DEYE 5,1 кВт·год",
+      "cardTitle": "Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год",
+      "subtitle": "Низьковольтна",
+      "fullName": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C",
+      "priceUsd": 800,
+      "oldPriceUsd": 850,
+      "stock": "В наявності",
+      "warrantyMonths": 60,
+      "photos": [
+        { "src": "img/battery-se-f5pro-1.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C" },
+        { "src": "img/battery-se-f5pro-2.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C, вигляд спереду" }
+      ]
+    },
+    {
+      "slug": "deye-se-g5-1-pro-b",
+      "feedId": "103",
+      "category": "batteries",
+      "vendor": "DEYE",
+      "model": "SE-G5.1 Pro-B",
+      "name": "Акумуляторна батарея DEYE 5,1 кВт·год",
+      "cardTitle": "Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год",
+      "subtitle": "Низьковольтна",
+      "fullName": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B",
+      "priceUsd": 800,
+      "oldPriceUsd": 850,
+      "stock": "В наявності",
+      "warrantyMonths": 60,
+      "photos": [
+        { "src": "img/battery-se-g51-pro.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B", "wide": true }
+      ]
+    },
+    {
+      "slug": "deye-se-f16-c",
+      "feedId": "104",
+      "category": "batteries",
+      "vendor": "DEYE",
+      "model": "SE-F16-C",
+      "name": "Акумуляторна батарея DEYE 16 кВт·год",
+      "cardTitle": "Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год",
+      "subtitle": "Низьковольтна",
+      "fullName": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C",
+      "priceUsd": 1850,
+      "oldPriceUsd": 1900,
+      "stock": "В наявності",
+      "warrantyMonths": 60,
+      "photos": [
+        { "src": "img/battery-se-f16.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C" }
+      ]
+    }
+  ]
+}

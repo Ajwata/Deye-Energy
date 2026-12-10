@@ -1,0 +1,46 @@
+# Щодня бере курс продажу USD у КредоБанку, перераховує гривневі ціни
+# (сайт, сторінки товарів, кошик, фід Hotline) і публікує зміни.
+# Якщо курс не вдалося отримати, ціни лишаються вчорашніми, а GitHub надсилає лист про помилку.
+name: Update prices from USD rate
+
+on:
+  schedule:
+    - cron: '15 5 * * *' # 05:15 UTC = 07:15 за Києвом взимку, 08:15 влітку
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch USD rate from KredoBank
+        run: node tools/update-rate.mjs
+
+      - name: Rebuild prices, product pages and Hotline feed
+        run: node tools/build.mjs
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Prices unchanged, nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update prices: USD $(node -p "require('./src/rate.json').usdSale")"
+          git push
+          # Pushes made by this workflow may not start a Pages build on their own
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request failed (the push may still trigger it)"

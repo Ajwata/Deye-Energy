@@ -53,6 +53,7 @@
 <a class="skip-link" href="#main">Перейти до змісту</a>
 
 <!-- ===================== HEADER ===================== -->
+<!-- BUILD:HEADER -->
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label="Deye Energy Store — на головну">
@@ -64,6 +65,7 @@
       <a href="#why-us">Чому ми</a>
       <a href="#why-deye">Чому DEYE</a>
       <a href="#reviews">Відгуки</a>
+      <a href="dostavka-oplata.html">Доставка і оплата</a>
       <a href="#faq">Питання</a>
     </nav>
 
@@ -72,9 +74,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>050 34 87 090</span>
       </a>
-      <a href="https://t.me/+z9cCCom64DY1NDhi" target="_blank" rel="noopener" class="btn btn-accent btn-sm">
+      <a href="https://t.me/+z9cCCom64DY1NDhi" target="_blank" rel="noopener" class="btn btn-accent btn-sm header-telegram">
         <svg viewBox="0 0 24 24" fill="currentColor" class="icon"><path d="M21.94 4.2a1.5 1.5 0 0 0-1.53-.22L2.7 10.9c-1.1.42-1.09 1.98.02 2.38l4.5 1.62 1.7 5.44c.24.77 1.24.99 1.79.38l2.5-2.77 4.62 3.42c.8.6 1.95.16 2.15-.82l3.15-15.1a1.5 1.5 0 0 0-.4-1.25zM9.8 14.4l-.6 3.6-1.2-3.86 9.9-6.5-8.1 6.76z"/></svg>
         <span>Telegram</span>
+      </a>
+      <a href="cart.html" class="header-cart" aria-label="Кошик">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2l1.6-6.7H6.1"/></svg>
+        <span class="header-cart-count" data-cart-count hidden>0</span>
       </a>
     </div>
 
@@ -83,6 +89,7 @@
     </button>
   </div>
 </header>
+<!-- /BUILD:HEADER -->
 
 <main id="main">
 
@@ -123,7 +130,7 @@
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">Обладнання в наявності</h2>
-      <p class="section-lead">Спеціальна пропозиція діє <span id="countdown-text">до кінця тижня</span>. Ціни актуальні на момент публікації — залишок уточнюйте в Telegram.</p>
+      <p class="section-lead">Спеціальна пропозиція діє <span id="countdown-text">до кінця тижня</span>. Залишок уточнюйте в Telegram або за телефоном.</p>
       <button type="button" class="btn btn-accent btn-lg" data-order-open data-order-product="Консультація: підбір потрібної потужності інвертора та акумулятора">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         Підібрати потрібну потужність
@@ -132,83 +139,85 @@
 
     <!-- Product grid -->
     <div class="grid grid-4 product-grid">
+      <!-- BUILD:PRODUCTS -->
       <article class="product-card">
-        <div class="product-gallery">
+        <a class="product-gallery" href="product/deye-sun-6k-sg06lp1-eu-bm2/" tabindex="-1" aria-hidden="true">
           <img class="product-photo" src="img/inverter-sun-6k-1.jpg" alt="Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2" loading="lazy">
           <img class="product-photo product-photo--alt" src="img/inverter-sun-6k-2.jpg" alt="Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2, вигляд спереду" loading="lazy">
-        </div>
+        </a>
         <div class="product-body">
           <span class="stock-badge">В наявності</span>
-          <h3>Гібридний інвертор<br>DEYE 6&nbsp;кВт</h3>
+          <h3><a href="product/deye-sun-6k-sg06lp1-eu-bm2/">Гібридний інвертор<br>DEYE 6&nbsp;кВт</a></h3>
           <p class="product-meta"><span class="product-model">SUN-6K-SG06LP1-EU-BM2</span>Низьковольтний однофазний</p>
           <div class="product-foot">
             <div class="product-price-box">
-              <span class="product-price">800 $</span>
-              <span class="product-price-old">870 $</span>
+              <span class="product-price">36&nbsp;500&nbsp;грн</span>
+              <span class="product-price-old">39&nbsp;700&nbsp;грн</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2 — 800 $ (знижка, звичайна ціна 870 $)">Замовити</button>
-            <button type="button" class="btn btn-outline btn-sm" data-dialog-open="opys-sun-6k" aria-haspopup="dialog" aria-label="Повний опис SUN-6K-SG06LP1-EU-BM2">Повний опис</button>
+            <button type="button" class="btn btn-primary btn-sm" data-cart-add="deye-sun-6k-sg06lp1-eu-bm2">Купити</button>
+            <a class="btn btn-outline btn-sm" href="product/deye-sun-6k-sg06lp1-eu-bm2/" aria-label="Повний опис SUN-6K-SG06LP1-EU-BM2">Повний опис</a>
           </div>
         </div>
       </article>
 
       <article class="product-card">
-        <div class="product-gallery">
+        <a class="product-gallery" href="product/deye-se-f5-pro-c/" tabindex="-1" aria-hidden="true">
           <img class="product-photo" src="img/battery-se-f5pro-1.jpg" alt="Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C" loading="lazy">
           <img class="product-photo product-photo--alt" src="img/battery-se-f5pro-2.jpg" alt="Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C, вигляд спереду" loading="lazy">
-        </div>
+        </a>
         <div class="product-body">
           <span class="stock-badge">В наявності</span>
-          <h3>Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год</h3>
+          <h3><a href="product/deye-se-f5-pro-c/">Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год</a></h3>
           <p class="product-meta"><span class="product-model">SE-F5 Pro-C</span>Низьковольтна</p>
           <div class="product-foot">
             <div class="product-price-box">
-              <span class="product-price">800 $</span>
-              <span class="product-price-old">850 $</span>
+              <span class="product-price">36&nbsp;500&nbsp;грн</span>
+              <span class="product-price-old">38&nbsp;800&nbsp;грн</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C — 800 $ (знижка, звичайна ціна 850 $)">Замовити</button>
-            <button type="button" class="btn btn-outline btn-sm" data-dialog-open="opys-se-f5-pro" aria-haspopup="dialog" aria-label="Повний опис SE-F5 Pro-C">Повний опис</button>
+            <button type="button" class="btn btn-primary btn-sm" data-cart-add="deye-se-f5-pro-c">Купити</button>
+            <a class="btn btn-outline btn-sm" href="product/deye-se-f5-pro-c/" aria-label="Повний опис SE-F5 Pro-C">Повний опис</a>
           </div>
         </div>
       </article>
 
       <article class="product-card">
-        <div class="product-gallery">
+        <a class="product-gallery" href="product/deye-se-g5-1-pro-b/" tabindex="-1" aria-hidden="true">
           <img class="product-photo product-photo--wide" src="img/battery-se-g51-pro.jpg" alt="Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B" loading="lazy">
-        </div>
+        </a>
         <div class="product-body">
           <span class="stock-badge">В наявності</span>
-          <h3>Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год</h3>
+          <h3><a href="product/deye-se-g5-1-pro-b/">Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год</a></h3>
           <p class="product-meta"><span class="product-model">SE-G5.1 Pro-B</span>Низьковольтна</p>
           <div class="product-foot">
             <div class="product-price-box">
-              <span class="product-price">800 $</span>
-              <span class="product-price-old">850 $</span>
+              <span class="product-price">36&nbsp;500&nbsp;грн</span>
+              <span class="product-price-old">38&nbsp;800&nbsp;грн</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B — 800 $ (знижка, звичайна ціна 850 $)">Замовити</button>
-            <button type="button" class="btn btn-outline btn-sm" data-dialog-open="opys-se-g51-pro" aria-haspopup="dialog" aria-label="Повний опис SE-G5.1 Pro-B">Повний опис</button>
+            <button type="button" class="btn btn-primary btn-sm" data-cart-add="deye-se-g5-1-pro-b">Купити</button>
+            <a class="btn btn-outline btn-sm" href="product/deye-se-g5-1-pro-b/" aria-label="Повний опис SE-G5.1 Pro-B">Повний опис</a>
           </div>
         </div>
       </article>
 
       <article class="product-card">
-        <div class="product-gallery">
+        <a class="product-gallery" href="product/deye-se-f16-c/" tabindex="-1" aria-hidden="true">
           <img class="product-photo" src="img/battery-se-f16.jpg" alt="Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C" loading="lazy">
-        </div>
+        </a>
         <div class="product-body">
           <span class="stock-badge">В наявності</span>
-          <h3>Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год</h3>
+          <h3><a href="product/deye-se-f16-c/">Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год</a></h3>
           <p class="product-meta"><span class="product-model">SE-F16-C</span>Низьковольтна</p>
           <div class="product-foot">
             <div class="product-price-box">
-              <span class="product-price">1 850 $</span>
-              <span class="product-price-old">1 900 $</span>
+              <span class="product-price">84&nbsp;400&nbsp;грн</span>
+              <span class="product-price-old">86&nbsp;700&nbsp;грн</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 16 кВт·год SE-F16-C — 1 850 $ (знижка, звичайна ціна 1 900 $)">Замовити</button>
-            <button type="button" class="btn btn-outline btn-sm" data-dialog-open="opys-se-f16" aria-haspopup="dialog" aria-label="Повний опис SE-F16-C">Повний опис</button>
+            <button type="button" class="btn btn-primary btn-sm" data-cart-add="deye-se-f16-c">Купити</button>
+            <a class="btn btn-outline btn-sm" href="product/deye-se-f16-c/" aria-label="Повний опис SE-F16-C">Повний опис</a>
           </div>
         </div>
       </article>
+      <!-- /BUILD:PRODUCTS -->
     </div>
 
     <!-- Full assortment text block -->
@@ -410,7 +419,7 @@
           <span>Як зробити замовлення?</span>
           <svg viewBox="0 0 24 24" class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Напишіть нам у Telegram або зателефонуйте — розкажете, що потрібно, а ми підберемо оптимальний варіант і узгодимо всі деталі особисто.</p></div></div>
+        <div class="faq-answer"><div class="faq-answer-inner"><p>Натисніть «Купити» на картці товару та оформіть замовлення в кошику — ми зателефонуємо, щоб його підтвердити. Або напишіть нам у Telegram чи зателефонуйте — підберемо оптимальний варіант і узгодимо всі деталі особисто.</p></div></div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-question" aria-expanded="false">
@@ -438,14 +447,21 @@
           <span>Ви працюєте по всій Україні?</span>
           <svg viewBox="0 0 24 24" class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Так, приймаємо замовлення з будь-якого регіону країни. Умови доставки узгоджуємо індивідуально в переписці.</p></div></div>
+        <div class="faq-answer"><div class="faq-answer-inner"><p>Так, доставляємо Новою поштою по всій Україні. Відправляємо в день оплати, якщо вона надійшла до 16:00, інакше — наступного дня. Доставку оплачує покупець за тарифами перевізника. <a href="dostavka-oplata.html#dostavka">Детальніше про доставку</a></p></div></div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-question" aria-expanded="false">
           <span>Як відбувається оплата?</span>
           <svg viewBox="0 0 24 24" class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner"><p>Умови оплати узгоджуємо особисто в Telegram або по телефону — залежно від обраного обладнання та способу отримання.</p></div></div>
+        <div class="faq-answer"><div class="faq-answer-inner"><p>Післяплатою на Новій пошті після завдатку 2&nbsp;000&nbsp;грн за кожну одиницю обладнання або переказом на рахунок ФОП за реквізитами. <a href="dostavka-oplata.html#oplata">Детальніше про оплату</a></p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" aria-expanded="false">
+          <span>Яка гарантія і чи можна повернути товар?</span>
+          <svg viewBox="0 0 24 24" class="faq-chevron" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner"><p>На все обладнання діє гарантія виробника — 5 років. Повернути товар належної якості можна протягом 14 днів, якщо його не встановлювали й не підключали. <a href="dostavka-oplata.html#povernennya">Умови повернення</a></p></div></div>
       </div>
     </div>
   </div>
@@ -476,12 +492,19 @@
 </main>
 
 <!-- ===================== FOOTER ===================== -->
+<!-- BUILD:FOOTER -->
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
       <img src="img/logo/logo-cropped.png" alt="Deye Energy Store" class="footer-logo">
       <p>Резервне живлення та енергонезалежність по всій Україні.</p>
     </div>
+    <nav class="footer-links" aria-label="Покупцям">
+      <a href="dostavka-oplata.html#dostavka">Доставка</a>
+      <a href="dostavka-oplata.html#oplata">Оплата</a>
+      <a href="dostavka-oplata.html#povernennya">Повернення та обмін</a>
+      <a href="dostavka-oplata.html#garantiya">Гарантія</a>
+    </nav>
     <div class="footer-contacts">
       <a href="tel:+380503487090">📞 050 34 87 090</a>
       <a href="https://t.me/+z9cCCom64DY1NDhi" target="_blank" rel="noopener">Telegram-канал Deye Energy Store</a>
@@ -492,6 +515,7 @@
     <p><a href="privacy.html">Політика конфіденційності</a></p>
   </div>
 </footer>
+<!-- /BUILD:FOOTER -->
 
 <!-- Sticky mobile CTA -->
 <div class="mobile-cta">
@@ -512,314 +536,6 @@
   </button>
   <img class="lightbox-img" id="lightbox-img" src="" alt="">
 </div>
-
-<!-- Full product descriptions, opened by the "Повний опис" buttons -->
-<dialog class="product-dialog" id="opys-sun-6k" aria-labelledby="opys-sun-6k-title">
-  <div class="product-dialog-panel">
-    <div class="product-dialog-head">
-      <h3 id="opys-sun-6k-title">Гібридний інвертор DEYE&nbsp;6&nbsp;кВт</h3>
-      <button type="button" class="product-dialog-close" aria-label="Закрити опис">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="product-dialog-body" tabindex="0">
-      <div class="product-dialog-photos">
-        <img src="img/inverter-sun-6k-1.jpg" alt="Гібридний інвертор DEYE SUN-6K-SG06LP1-EU-BM2, фото 1" loading="lazy">
-        <img src="img/inverter-sun-6k-2.jpg" alt="Гібридний інвертор DEYE SUN-6K-SG06LP1-EU-BM2, фото 2" loading="lazy">
-      </div>
-      <p class="product-meta"><span class="product-model">SUN-6K-SG06LP1-EU-BM2</span>Низьковольтний однофазний</p>
-      <p>Гібридний однофазний інвертор DEYE SUN-6K-SG06LP1-EU-BM2 потужністю 6 кВт — сучасне рішення нового покоління для організації резервного електропостачання, автономного живлення та побудови сонячних електростанцій.</p>
-      <p>Ідеально підходить для квартир, приватних будинків, офісів, магазинів та невеликих підприємств.</p>
-      <p>Інвертор підтримує роботу як із сонячними панелями, так і без них. У поєднанні з акумуляторною батареєю забезпечує автоматичне резервне живлення під час відключень електроенергії.</p>
-      <h4>Особливість нового покоління DEYE SG06</h4>
-      <p>Однією з головних переваг цієї моделі є природне пасивне охолодження Natural Cooling без використання вентиляторів.</p>
-      <p>Така конструкція забезпечує низький рівень шуму, зменшує кількість рухомих компонентів та робить інвертор комфортнішим для встановлення у житлових приміщеннях. Заявлений виробником рівень шуму — менше 45 дБ.</p>
-      <h4>Основні технічні характеристики</h4>
-      <dl class="product-specs">
-        <div><dt>Виробник</dt><dd>DEYE</dd></div>
-        <div><dt>Модель</dt><dd>SUN-6K-SG06LP1-EU-BM2</dd></div>
-        <div><dt>Номінальна потужність</dt><dd>6000 Вт (6 кВт)</dd></div>
-        <div><dt>Тип інвертора</dt><dd>гібридний, низьковольтний</dd></div>
-        <div><dt>Кількість фаз</dt><dd>1 (230 В)</dd></div>
-        <div><dt>Номінальна напруга АКБ</dt><dd>48 В</dd></div>
-        <div><dt>Кількість MPPT-трекерів</dt><dd>2</dd></div>
-        <div><dt>Максимальний робочий струм PV</dt><dd>18 + 18 А</dd></div>
-        <div><dt>Максимальний струм короткого замикання PV</dt><dd>27 + 27 А</dd></div>
-        <div><dt>Максимальна вхідна потужність PV</dt><dd>9600 Вт</dd></div>
-        <div><dt>Максимальна доступна потужність сонячного масиву</dt><dd>12000 Вт</dd></div>
-        <div><dt>Максимальний струм заряджання та розряджання АКБ</dt><dd>135 А</dd></div>
-        <div><dt>Система охолодження</dt><dd>природна, без вентиляторів</dd></div>
-        <div><dt>Ступінь захисту корпусу</dt><dd>IP65</dd></div>
-        <div><dt>Дисплей</dt><dd>кольоровий LCD</dd></div>
-        <div><dt>Інтерфейси комунікації</dt><dd>Wi-Fi, CAN, RS485</dd></div>
-        <div><dt>Паралельна робота</dt><dd>до 16 інверторів</dd></div>
-        <div><dt>Габаритні розміри</dt><dd>310 × 460 × 218 мм</dd></div>
-        <div><dt>Вага</dt><dd>15,6 кг</dd></div>
-      </dl>
-      <h4>Функціональні можливості інвертора</h4>
-      <ul>
-        <li>Автоматичне перемикання на резервне живлення.</li>
-        <li>Робота в мережевому та автономному режимах.</li>
-        <li>Заряджання акумуляторів від електромережі.</li>
-        <li>Підтримка літієвих та свинцево-кислотних акумуляторів.</li>
-        <li>Використання без сонячних панелей.</li>
-        <li>Можливість підключення сонячних панелей у майбутньому.</li>
-        <li>Підключення сумісного генератора.</li>
-        <li>Підтримка функції нульового експорту електроенергії в мережу.</li>
-        <li>Підтримка AC-coupling для модернізації наявних сонячних електростанцій.</li>
-        <li>Дистанційний моніторинг через Deye Cloud.</li>
-        <li>Масштабування системи завдяки паралельному підключенню інверторів.</li>
-      </ul>
-      <h4>Сумісність із сучасними сонячними панелями</h4>
-      <p>Два незалежні MPPT-трекери з робочим струмом до 18 А кожен дозволяють використовувати сучасні високострумові фотоелектричні модулі. Це забезпечує гнучкість при проєктуванні сонячної електростанції та можливість підключення окремих груп панелей із різною орієнтацією.</p>
-      <h4>Для яких завдань підходить DEYE 6 кВт?</h4>
-      <ul>
-        <li>Резервне живлення квартири або приватного будинку.</li>
-        <li>Створення домашньої системи накопичення електроенергії.</li>
-        <li>Забезпечення роботи газового котла, холодильника, освітлення та інтернету під час відключень.</li>
-        <li>Будівництво домашньої сонячної електростанції.</li>
-        <li>Модернізація наявної системи електропостачання.</li>
-        <li>Резервне живлення офісу, магазину або бізнесу.</li>
-        <li>Зменшення витрат на електроенергію за рахунок використання сонячної генерації.</li>
-      </ul>
-    </div>
-    <div class="product-dialog-foot">
-      <div class="product-price-box">
-        <span class="product-price">800 $</span>
-        <span class="product-price-old">870 $</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2 — 800 $ (знижка, звичайна ціна 870 $)">Замовити</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="product-dialog" id="opys-se-f5-pro" aria-labelledby="opys-se-f5-pro-title">
-  <div class="product-dialog-panel">
-    <div class="product-dialog-head">
-      <h3 id="opys-se-f5-pro-title">Акумуляторна батарея DEYE&nbsp;5,1&nbsp;кВт·год</h3>
-      <button type="button" class="product-dialog-close" aria-label="Закрити опис">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="product-dialog-body" tabindex="0">
-      <div class="product-dialog-photos">
-        <img src="img/battery-se-f5pro-1.jpg" alt="Акумуляторна батарея DEYE SE-F5 Pro-C, фото 1" loading="lazy">
-        <img src="img/battery-se-f5pro-2.jpg" alt="Акумуляторна батарея DEYE SE-F5 Pro-C, фото 2" loading="lazy">
-      </div>
-      <p class="product-meta"><span class="product-model">SE-F5 Pro-C</span>Низьковольтна</p>
-      <p>Deye SE-F5 Pro-C — низьковольтна акумуляторна батарея на основі технології LiFePO4, призначена для накопичення електроенергії та забезпечення резервного живлення будинків, квартир і комерційних об’єктів.</p>
-      <p>Батарея забезпечує стабільну роботу у складі гібридних сонячних електростанцій та систем резервного живлення з інверторами Deye.</p>
-      <h4>Основні переваги</h4>
-      <ul>
-        <li>Ємність — 5,12 кВт·год (100 Аг)</li>
-        <li>Сучасна технологія LiFePO4</li>
-        <li>Понад 6000 циклів заряду та розряду</li>
-        <li>Вбудована інтелектуальна система BMS із багаторівневим захистом</li>
-        <li>Максимальний струм заряду та розряду — 100 А</li>
-        <li>Піковий струм — 150 А (до 2 хвилин)</li>
-        <li>Можливість паралельного підключення акумуляторних модулів</li>
-        <li>LED-дисплей для контролю стану батареї</li>
-        <li>Інтерфейси зв’язку CAN та RS485</li>
-        <li>Компактний корпус для зручного встановлення</li>
-      </ul>
-      <h4>Технічні характеристики</h4>
-      <dl class="product-specs">
-        <div><dt>Виробник</dt><dd>Deye</dd></div>
-        <div><dt>Модель</dt><dd>SE-F5 Pro-C</dd></div>
-        <div><dt>Тип акумулятора</dt><dd>LiFePO4</dd></div>
-        <div><dt>Номінальна ємність</dt><dd>100 Аг</dd></div>
-        <div><dt>Номінальна напруга</dt><dd>51,2 В</dd></div>
-        <div><dt>Номінальна енергоємність</dt><dd>5,12 кВт·год</dd></div>
-        <div><dt>Робоча напруга</dt><dd>44,8–57,6 В</dd></div>
-        <div><dt>Рекомендований струм заряду/розряду</dt><dd>50 А</dd></div>
-        <div><dt>Максимальний струм заряду/розряду</dt><dd>100 А</dd></div>
-        <div><dt>Піковий струм</dt><dd>150 А (2 хв.)</dd></div>
-        <div><dt>Глибина розряду (DoD)</dt><dd>90%</dd></div>
-        <div><dt>Ресурс</dt><dd>понад 6000 циклів</dd></div>
-        <div><dt>Ступінь захисту</dt><dd>IP21</dd></div>
-        <div><dt>Комунікаційні порти</dt><dd>CAN 2.0, RS485</dd></div>
-        <div><dt>Габарити (Ш×В×Г)</dt><dd>404 × 547 × 141 мм</dd></div>
-        <div><dt>Вага</dt><dd>44 кг</dd></div>
-      </dl>
-      <h4>Сфера застосування</h4>
-      <ul>
-        <li>Домашні сонячні електростанції</li>
-        <li>Гібридні системи резервного живлення</li>
-        <li>Автономне електропостачання</li>
-        <li>Резервне живлення комерційних об'єктів</li>
-      </ul>
-    </div>
-    <div class="product-dialog-foot">
-      <div class="product-price-box">
-        <span class="product-price">800 $</span>
-        <span class="product-price-old">850 $</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C — 800 $ (знижка, звичайна ціна 850 $)">Замовити</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="product-dialog" id="opys-se-g51-pro" aria-labelledby="opys-se-g51-pro-title">
-  <div class="product-dialog-panel">
-    <div class="product-dialog-head">
-      <h3 id="opys-se-g51-pro-title">Акумуляторна батарея DEYE&nbsp;5,1&nbsp;кВт·год</h3>
-      <button type="button" class="product-dialog-close" aria-label="Закрити опис">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="product-dialog-body" tabindex="0">
-      <div class="product-dialog-photos">
-        <img src="img/battery-se-g51-pro.jpg" alt="Акумуляторна батарея DEYE SE-G5.1 Pro-B" loading="lazy">
-      </div>
-      <p class="product-meta"><span class="product-model">SE-G5.1 Pro-B</span>Низьковольтна</p>
-      <p>Сучасний літій-залізо-фосфатний акумулятор LiFePO4, призначений для систем резервного та автономного електропостачання, сонячних електростанцій і накопичення електроенергії.</p>
-      <p>Оптимальне рішення для забезпечення енергонезалежності квартири, приватного будинку, офісу, магазину або підприємства під час відключень електроенергії.</p>
-      <p>Акумулятор повністю новий, оригінальний та запакований виробником.</p>
-      <p>Офіційна гарантія — 5 років.</p>
-      <h4>Основні переваги DEYE SE-G5.1 Pro-B</h4>
-      <ul>
-        <li>Номінальна енергоємність — 5,12 кВт·год.</li>
-        <li>Корисна енергоємність — 4,6 кВт·год.</li>
-        <li>Сучасна безкобальтова технологія LiFePO4.</li>
-        <li>Ресурс роботи — від 6000 циклів заряджання та розряджання за визначених виробником умов.</li>
-        <li>Рекомендована глибина розряду — 90%.</li>
-        <li>Максимальний струм заряджання та розряджання — 100 А.</li>
-        <li>Вбудована інтелектуальна система керування та захисту BMS.</li>
-        <li>Природне пасивне охолодження.</li>
-        <li>Низький рівень шуму під час роботи.</li>
-        <li>Можливість паралельного підключення до 64 акумуляторів.</li>
-        <li>Масштабування системи накопичення енергії до 327 кВт·год.</li>
-        <li>Настінне, підлогове або стійкове встановлення.</li>
-        <li>Сумісність із відповідними низьковольтними інверторами DEYE та інших виробників.</li>
-      </ul>
-      <h4>Технічні характеристики</h4>
-      <dl class="product-specs">
-        <div><dt>Виробник</dt><dd>DEYE</dd></div>
-        <div><dt>Модель</dt><dd>SE-G5.1 Pro-B</dd></div>
-        <div><dt>Тип акумулятора</dt><dd>LiFePO4 (літій-залізо-фосфатний)</dd></div>
-        <div><dt>Номінальна енергоємність</dt><dd>5,12 кВт·год (5120 Вт·год)</dd></div>
-        <div><dt>Корисна енергоємність</dt><dd>4,6 кВт·год</dd></div>
-        <div><dt>Номінальна напруга</dt><dd>51,2 В</dd></div>
-        <div><dt>Робочий діапазон напруги</dt><dd>43,2–57,6 В</dd></div>
-        <div><dt>Ємність</dt><dd>100 Аг (100 Ah)</dd></div>
-        <div><dt>Рекомендований струм заряду/розряду</dt><dd>50 А</dd></div>
-        <div><dt>Максимальний струм заряду/розряду</dt><dd>100 А</dd></div>
-        <div><dt>Піковий струм</dt><dd>150 А (до 2 хвилин при 25°C)</dd></div>
-        <div><dt>Рекомендована глибина розряду (DoD)</dt><dd>90%</dd></div>
-        <div><dt>Кількість циклів</dt><dd>від 6000</dd></div>
-        <div><dt>Інтерфейси комунікації</dt><dd>CAN 2.0, RS485</dd></div>
-        <div><dt>Ступінь захисту корпусу</dt><dd>IP20</dd></div>
-        <div><dt>Система охолодження</dt><dd>природна</dd></div>
-        <div><dt>Температура заряджання</dt><dd>від 0°C до +55°C</dd></div>
-        <div><dt>Температура розряджання</dt><dd>від -20°C до +55°C</dd></div>
-        <div><dt>Температура зберігання</dt><dd>від 0°C до +35°C</dd></div>
-        <div><dt>Індикація</dt><dd>LED-індикатори рівня заряду та стану роботи</dd></div>
-        <div><dt>Габаритні розміри (Ш × В × Г)</dt><dd>440 × 133 × 540 мм</dd></div>
-        <div><dt>Вага</dt><dd>приблизно 45 кг</dd></div>
-        <div><dt>Встановлення</dt><dd>настінне, підлогове або в стандартну 19-дюймову стійку</dd></div>
-        <div><dt>Енергетична пропускна здатність</dt><dd>16 МВт·год при 70% EOL</dd></div>
-      </dl>
-      <h4>Інтелектуальна система захисту BMS</h4>
-      <p>Вбудована система керування акумулятором контролює основні параметри роботи батареї та забезпечує захист від:</p>
-      <ul>
-        <li>Надмірного заряджання.</li>
-        <li>Глибокого розряджання.</li>
-        <li>Перегріву.</li>
-        <li>Перевантаження за струмом.</li>
-        <li>Короткого замикання.</li>
-      </ul>
-      <p>Технологія LiFePO4 характеризується високою термічною стабільністю, тривалим ресурсом експлуатації та підвищеним рівнем безпеки за умови правильного монтажу й використання.</p>
-      <h4>Можливість збільшення ємності</h4>
-      <p>Модульна конструкція DEYE SE-G5.1 Pro-B дозволяє поступово збільшувати запас електроенергії відповідно до Ваших потреб:</p>
-      <ul>
-        <li>1 акумулятор — 5,12 кВт·год.</li>
-        <li>2 акумулятори — 10,24 кВт·год.</li>
-        <li>3 акумулятори — 15,36 кВт·год.</li>
-        <li>4 акумулятори — 20,48 кВт·год.</li>
-        <li>5 акумуляторів — 25,60 кВт·год.</li>
-        <li>10 акумуляторів — 51,20 кВт·год.</li>
-      </ul>
-      <p>Максимально підтримується паралельне підключення до 64 батарей за відповідної конфігурації системи.</p>
-      <p>Ви можете розпочати з одного акумулятора та збільшувати ємність системи в майбутньому без необхідності заміни всього обладнання.</p>
-      <h4>Орієнтовний час автономної роботи</h4>
-      <p>При використанні одного акумулятора в комплекті із сумісним інвертором:</p>
-      <ul>
-        <li>Навантаження 200 Вт — 17–20 годин.</li>
-        <li>Навантаження 300 Вт — 12–14 годин.</li>
-        <li>Навантаження 500 Вт — 7–8 годин.</li>
-        <li>Навантаження 1000 Вт — 3,5–4 години.</li>
-        <li>Навантаження 2000 Вт — 1,8–2 години.</li>
-      </ul>
-      <p>Фактичний час автономної роботи залежить від споживання електроприладів, ККД інвертора, рівня заряду, температури та налаштувань системи.</p>
-      <h4>Сфера застосування</h4>
-      <ul>
-        <li>Резервне живлення квартир та приватних будинків.</li>
-        <li>Домашні системи накопичення електроенергії.</li>
-        <li>Сонячні електростанції.</li>
-        <li>Системи безперебійного живлення (ДБЖ).</li>
-        <li>Резервне електропостачання офісів та магазинів.</li>
-        <li>Живлення газових котлів, холодильників, освітлення та інтернет-обладнання.</li>
-        <li>Телекомунікаційне обладнання.</li>
-        <li>Комерційні системи накопичення енергії.</li>
-      </ul>
-    </div>
-    <div class="product-dialog-foot">
-      <div class="product-price-box">
-        <span class="product-price">800 $</span>
-        <span class="product-price-old">850 $</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B — 800 $ (знижка, звичайна ціна 850 $)">Замовити</button>
-    </div>
-  </div>
-</dialog>
-
-<dialog class="product-dialog" id="opys-se-f16" aria-labelledby="opys-se-f16-title">
-  <div class="product-dialog-panel">
-    <div class="product-dialog-head">
-      <h3 id="opys-se-f16-title">Акумуляторна батарея DEYE&nbsp;16&nbsp;кВт·год</h3>
-      <button type="button" class="product-dialog-close" aria-label="Закрити опис">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="product-dialog-body" tabindex="0">
-      <div class="product-dialog-photos">
-        <img src="img/battery-se-f16.jpg" alt="Акумуляторна батарея DEYE SE-F16-C" loading="lazy">
-      </div>
-      <p class="product-meta"><span class="product-model">SE-F16-C</span>Низьковольтна</p>
-      <p>Акумуляторна батарея DEYE SE-F16-C LiFePO4 51,2V 314Ah 16.0 kWh</p>
-      <p>Акумуляторна батарея DEYE SE-F16-C – це революційне рішення для створення автономних енергосистем, що ідеально підходить як для приватних будинків, так і для малого бізнесу. Оснащена ємністю 16 кВт·год, вона забезпечує стабільне та довготривале живлення, гарантуючи безперебійну роботу ваших пристроїв у будь-яких умовах. Цей модуль накопичення енергії відрізняється не тільки високою продуктивністю, але й винятковою надійністю, що робить його ідеальним вибором для сучасних користувачів, які прагнуть енергетичної незалежності.</p>
-      <p>Однією з ключових переваг SE-F16-C є використання літій-залізо-фосфатних (LiFePO4) акумуляторів. Ці акумулятори не містять кобальту, що робить їх більш безпечними та екологічними. Завдяки цьому, батарея має збільшений термін служби та вражаюче число циклів заряду/розряду – понад 6000 при 90% глибини розряду (DoD). Це означає, що вона здатна забезпечувати надійну роботу протягом багатьох років, мінімізуючи витрати на обслуговування та заміну.</p>
-      <p>Модель SE-F16-C також відрізняється високою ефективністю заряджання та розряджання, що дозволяє максимально використовувати накопичену енергію. Функція балансування акумуляторів запобігає нерівномірному зносу, продовжуючи термін служби пристрою. Для тих, хто шукає гнучкість у налаштуванні енергосистеми, DEYE SE-F16-C пропонує можливість легкого масштабування: до 32 модулів можна підключати паралельно, забезпечуючи розширення системи зі збільшенням енергоспоживання.</p>
-      <p>З точки зору встановлення та експлуатації, дана батарея теж дуже зручна. Вона має ступінь захисту IP21: корпус захищає від предметів, більших за 12,5 мм, і вертикальних крапель води, але не від пилу та бризок. Опціонально можна замовити коліщатка, що полегшує транспортування та встановлення пристрою. Всі ці особливості роблять акумуляторну батарею DEYE SE-F16-C ідеальним рішенням для тих, хто цінує якість, надійність та ефективність в одному пристрої.</p>
-      <p>Deye SE-F16-C, як і Deye SE-F16-L, є частиною однієї серії акумуляторів Deye і мають схожі ключові технічні характеристики, засновані на безпечній та довговічній хімії LiFePO4, основною відмінністю яких є конфігурація та наявність вбудованого дисплея. Модель "C" оснащена вбудованим РК-дисплеєм для зручнішого локального моніторингу стану заряду (SOC) та роботи системи, в той час як модель "L" зазвичай не має такого дисплея, покладаючись на віддалений моніторинг через програму або інтеграцію з інвертором. Внутрішні компоненти та продуктивність при цьому залишаються практично ідентичними. Вибір між ними залежить від ваших уподобань у моніторингу: чи потрібен вам вбудований дисплей для швидкого перегляду стану на місці або достатньо віддаленого доступу.</p>
-      <p>Гарантія: 5 років</p>
-      <h4>Технічні характеристики</h4>
-      <dl class="product-specs">
-        <div><dt>Технологія</dt><dd>Літій-залізо-фосфатна (LiFePO4)</dd></div>
-        <div><dt>Тип батареї</dt><dd>Низьковольтна</dd></div>
-        <div><dt>Місткість батареї</dt><dd>314 А·год</dd></div>
-        <div><dt>Номінальна напруга</dt><dd>51,2 В</dd></div>
-        <div><dt>Діапазон робочої напруги</dt><dd>44,8 - 57,6 В</dd></div>
-        <div><dt>Номінальна енергія</dt><dd>16 кВт·год</dd></div>
-        <div><dt>Корисна енергія (90% DOD)</dt><dd>14,4 кВт·год</dd></div>
-        <div><dt>Струм заряду/розряду</dt><dd>160 А</dd></div>
-        <div><dt>Піковий струм (10 сек)</dt><dd>300 А</dd></div>
-        <div><dt>Номінальна потужність</dt><dd>11,7 кВт</dd></div>
-        <div><dt>Ступінь захисту корпусу</dt><dd>IP21</dd></div>
-        <div><dt>Індикатор стану</dt><dd>Світлодіод (SOC та режим)</dd></div>
-        <div><dt>Розміри</dt><dd>708×400×233 мм</dd></div>
-        <div><dt>Вага</dt><dd>109 кг</dd></div>
-      </dl>
-    </div>
-    <div class="product-dialog-foot">
-      <div class="product-price-box">
-        <span class="product-price">1 850 $</span>
-        <span class="product-price-old">1 900 $</span>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" data-order-open data-order-product="Акумуляторна батарея DEYE 16 кВт·год SE-F16-C — 1 850 $ (знижка, звичайна ціна 1 900 $)">Замовити</button>
-    </div>
-  </div>
-</dialog>
 
 <!-- Order form modal -->
 <div class="order-modal" id="order-modal" hidden>
@@ -863,6 +579,8 @@
   </div>
 </div>
 
+<script src="js/catalog.js"></script>
 <script src="js/main.js"></script>
+<script src="js/cart.js"></script>
 </body>
 </html>

@@ -1,0 +1,97 @@
+<section class="section cart-section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Ви тут">
+      <a href="/">Головна</a>
+      <span aria-current="page">Кошик</span>
+    </nav>
+
+    <h1 class="page-title">Кошик</h1>
+
+    <noscript><p class="cart-noscript">Для оформлення замовлення увімкніть JavaScript або зателефонуйте нам: <a href="tel:+380503487090">050 34 87 090</a>.</p></noscript>
+
+    <div class="cart-empty" id="cart-empty" hidden>
+      <p>Ваш кошик порожній.</p>
+      <a href="/#products" class="btn btn-primary">Перейти до товарів</a>
+    </div>
+
+    <div class="cart-layout" id="cart-layout" hidden>
+      <div class="cart-box">
+        <ul class="cart-items" id="cart-items"></ul>
+        <div class="cart-total">
+          <span>Разом</span>
+          <strong id="cart-total"></strong>
+        </div>
+        <a href="/#products" class="cart-continue">← Продовжити покупки</a>
+      </div>
+
+      <form class="checkout" id="checkout-form" novalidate>
+        <h2>Оформлення замовлення</h2>
+
+        <label class="order-field">
+          <span>Ім'я та прізвище отримувача</span>
+          <input type="text" name="name" autocomplete="name" required placeholder="Як у паспорті" maxlength="100">
+        </label>
+        <label class="order-field">
+          <span>Телефон</span>
+          <div class="order-phone-group">
+            <span class="order-phone-code"><svg viewBox="0 0 24 16" class="order-phone-flag" aria-hidden="true"><rect width="24" height="8" fill="#0057B7"/><rect y="8" width="24" height="8" fill="#FFD700"/></svg><span>+38</span></span>
+            <input type="tel" name="phone" autocomplete="tel-national" required placeholder="0XX XXX XX XX" inputmode="numeric" maxlength="20">
+          </div>
+        </label>
+        <label class="order-field">
+          <span>Місто або населений пункт</span>
+          <input type="text" name="city" autocomplete="address-level2" required maxlength="100">
+        </label>
+        <label class="order-field">
+          <span>Відділення Нової пошти</span>
+          <input type="text" name="branch" required placeholder="Номер або адреса відділення" maxlength="150">
+        </label>
+
+        <fieldset class="checkout-payment">
+          <legend>Спосіб оплати</legend>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="cod" checked>
+            <span>
+              <strong>Післяплата на Новій пошті</strong>
+              <small>Завдаток {{DEPOSIT}} за кожну одиницю обладнання, решту — при отриманні. <span id="deposit-sum"></span></small>
+            </span>
+          </label>
+          <label class="pay-option">
+            <input type="radio" name="payment" value="transfer">
+            <span>
+              <strong>Переказ на рахунок ФОП</strong>
+              <small>Реквізити надішлемо після підтвердження замовлення.</small>
+            </span>
+          </label>
+        </fieldset>
+
+        <label class="order-field">
+          <span>Коментар <em>(необов'язково)</em></span>
+          <textarea name="comment" rows="3" maxlength="500"></textarea>
+        </label>
+
+        <input type="text" name="website" class="order-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="checkout-agree">
+          <input type="checkbox" name="agree" required>
+          <span>Я погоджуюсь з <a href="/dostavka-oplata.html" target="_blank">умовами доставки, оплати та повернення</a>. При оплаті післяплатою, якщо я не заберу посилку або відмовлюсь від неї, завдаток {{DEPOSIT}} не повертається.</span>
+        </label>
+
+        <p class="order-error" id="checkout-error" hidden></p>
+        <button type="submit" class="btn btn-accent btn-lg order-submit">
+          <span class="order-submit-label">Підтвердити замовлення</span>
+        </button>
+        <p class="order-modal-note">Після оформлення ми зателефонуємо, щоб підтвердити замовлення. Доставка — Новою поштою за тарифами перевізника.</p>
+      </form>
+    </div>
+
+    <div class="order-success cart-success" id="cart-success" hidden>
+      <div class="order-success-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2>Замовлення прийнято!</h2>
+      <p>Номер замовлення: <strong id="cart-order-id"></strong>. Ми зателефонуємо вам найближчим часом, щоб підтвердити замовлення та надіслати реквізити для оплати.</p>
+      <a href="/" class="btn btn-outline">На головну</a>
+    </div>
+  </div>
+</section>

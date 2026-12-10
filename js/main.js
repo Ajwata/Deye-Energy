@@ -2,19 +2,73 @@
   'use strict';
 
   // ===================================================================
-  // Order form delivery — sends straight to Telegram from the browser.
+  // Where requests (order form) and orders (cart) are delivered.
   //
-  // Accepted trade-off (chosen deliberately over the Cloudflare Worker
-  // proxy in cloudflare-worker/): the bot token below IS visible to
-  // anyone who opens dev tools on this public site. The blast radius if
-  // someone grabs it is limited to spamming this bot's own group — no
-  // customer data, no money, nothing else is reachable with it. If that
-  // ever happens, revoke it instantly via @BotFather -> /revoke and paste
-  // the new token here. See cloudflare-worker/README.md if you'd rather
-  // switch to the fully-hidden version later.
+  // ORDER_ENDPOINT is the Cloudflare Worker from cloudflare-worker/ — it
+  // keeps the Telegram bot token secret. Once the Worker is deployed, put
+  // its URL here and DELETE the two TELEGRAM_* lines below.
+  //
+  // While ORDER_ENDPOINT is empty the site falls back to calling Telegram
+  // straight from the browser, which exposes the bot token to anyone who
+  // reads this file (spammers have already used it).
   // ===================================================================
+  var ORDER_ENDPOINT = '';
   var TELEGRAM_BOT_TOKEN = '8951364593:AAGViIz0fjWeA0kVLhABXx5zsbGnwGVR2W0';
   var TELEGRAM_CHAT_ID = '-1004477597956';
+
+  function groupUah(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
+  }
+
+  // Same text as in cloudflare-worker/worker.js (formatMessage) — keep the two in sync
+  function formatMessage(p) {
+    if (p.type === 'order') {
+      var lines = [
+        '🛒 Нове замовлення з сайту № ' + p.orderId,
+        "Ім'я: " + p.name,
+        'Телефон: ' + p.phone,
+        'Доставка: Нова пошта — ' + p.city + ', ' + p.branch,
+        'Оплата: ' + (p.payment === 'cod'
+          ? 'післяплата, завдаток ' + groupUah(p.depositUah)
+          : 'переказ на рахунок ФОП'),
+        'Товари:'
+      ];
+      p.items.forEach(function (it) {
+        lines.push('• ' + it.name + ' ' + it.model + ' × ' + it.qty + ' — ' + groupUah(it.priceUah * it.qty));
+      });
+      lines.push('Разом: ' + groupUah(p.totalUah));
+      if (p.comment) lines.push('Коментар: ' + p.comment);
+      return lines.join('\n');
+    }
+    return '🛒 Нова заявка з сайту\n' +
+      "Ім'я: " + p.name + '\n' +
+      'Телефон: ' + p.phone + '\n' +
+      'Товар: ' + (p.product || '—');
+  }
+
+  // Resolves when the message reached Telegram, rejects otherwise
+  function sendOrder(payload) {
+    var request = ORDER_ENDPOINT
+      ? fetch(ORDER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      : fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: formatMessage(payload) })
+      });
+    return request.then(function (res) {
+      if (!res.ok) {
+        // Visible in DevTools -> Console. Telegram answers "group migrated to supergroup"
+        // with a new chat id when the group's settings change.
+        res.text().then(function (body) { console.error('Order delivery failed:', res.status, body); }).catch(function () {});
+        throw new Error('Order delivery failed');
+      }
+    });
+  }
+  window.DeyeOrders = { send: sendOrder };
 
   // Mobile nav toggle
   var header = document.querySelector('.site-header');
@@ -104,35 +158,22 @@
     });
   }
 
-  // Product cards with a second photo: on touch screens a tap on the photo switches it
-  // (with a mouse the second photo is shown on hover, see .product-photo--alt in styles.css)
-  if (!window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.product-photo--alt').forEach(function (altPhoto) {
-      var gallery = altPhoto.parentElement;
-      gallery.addEventListener('click', function () {
-        gallery.classList.toggle('show-alt');
+  // Product page: thumbnails switch the big photo
+  var mainPhoto = document.querySelector('[data-photo-main]');
+  if (mainPhoto) {
+    var thumbs = document.querySelectorAll('[data-photo-thumb]');
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        mainPhoto.src = thumb.getAttribute('data-photo-thumb');
+        thumbs.forEach(function (t) {
+          t.classList.toggle('is-active', t === thumb);
+          if (t === thumb) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        });
       });
     });
   }
 
-  // Full product descriptions ("Повний опис" buttons open a <dialog>)
-  document.querySelectorAll('[data-dialog-open]').forEach(function (btn) {
-    var dialog = document.getElementById(btn.getAttribute('data-dialog-open'));
-    btn.addEventListener('click', function () {
-      dialog.showModal();
-      dialog.querySelector('.product-dialog-body').scrollTop = 0;
-    });
-  });
-  document.querySelectorAll('.product-dialog').forEach(function (dialog) {
-    dialog.querySelector('.product-dialog-close').addEventListener('click', function () { dialog.close(); });
-    dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) dialog.close(); // click outside the panel
-    });
-    // The description must close before the order form opens, so keep this above the order form code
-    dialog.querySelector('[data-order-open]').addEventListener('click', function () { dialog.close(); });
-  });
-
-  // Order form modal ("Замовити" / "Замовити комплект" buttons)
+  // Order form modal (consultation buttons with data-order-open)
   var orderModal = document.getElementById('order-modal');
   if (orderModal) {
     var orderFormView = document.getElementById('order-form-view');
@@ -214,32 +255,9 @@
         orderSubmitLabel.textContent = 'Надіслати заявку';
       };
 
-      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
-        // Not configured yet — don't block the user, just log locally.
-        console.warn('Telegram bot token/chat id not set yet — order not delivered:', { name: name, phone: phone, product: currentProduct });
-        showSuccess();
-        return;
-      }
-
-      var text = '🛒 Нова заявка з сайту\n' +
-        "Ім'я: " + name + '\n' +
-        'Телефон: ' + phone + '\n' +
-        'Товар: ' + (currentProduct || '—');
-
-      fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: text })
-      })
-        .then(function (res) {
-          if (!res.ok) {
-            // Log the reason so it's visible in DevTools -> Console for debugging
-            // (e.g. Telegram returns "group migrated to supergroup" with a new
-            // chat id whenever the group's settings change — if that happens,
-            // update TELEGRAM_CHAT_ID above with the new id from the error).
-            res.json().then(function (body) { console.error('Telegram sendMessage failed:', body); }).catch(function () {});
-            throw new Error('Telegram API error');
-          }
+      sendOrder({ type: 'lead', name: name, phone: phone, product: currentProduct })
+        .then(function () {
+          if (window.fbq) window.fbq('track', 'Lead');
           showSuccess();
         })
         .catch(function () {

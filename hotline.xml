@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<price>
+  <date>2026-12-10 11:03</date>
+  <firmName>Deye Energy Store</firmName>
+  <firmId></firmId>
+  <delivery id="1" type="warehouse" carrier="NP" cost="null" />
+  <categories>
+    <category>
+      <id>1</id>
+      <name>Інвертори</name>
+    </category>
+    <category>
+      <id>2</id>
+      <name>Акумулятори для ДБЖ та інверторів</name>
+    </category>
+  </categories>
+  <items>
+    <item>
+      <id>101</id>
+      <categoryId>1</categoryId>
+      <code>SUN-6K-SG06LP1-EU-BM2</code>
+      <vendor>DEYE</vendor>
+      <name>SUN-6K-SG06LP1-EU-BM2</name>
+      <description>Номінальна потужність: 6000 Вт (6 кВт); Тип інвертора: гібридний, низьковольтний; Кількість фаз: 1 (230 В); Номінальна напруга АКБ: 48 В; Кількість MPPT-трекерів: 2; Максимальний робочий струм PV: 18 + 18 А; Максимальний струм короткого замикання PV: 27 + 27 А; Максимальна вхідна потужність PV: 9600 Вт; Максимальна доступна потужність сонячного масиву: 12000 Вт; Максимальний струм заряджання та розряджання АКБ: 135 А; Система охолодження: природна, без вентиляторів; Ступінь захисту корпусу: IP65; Дисплей: кольоровий LCD; Інтерфейси комунікації: Wi-Fi, CAN, RS485; Паралельна робота: до 16 інверторів; Габаритні розміри: 310 × 460 × 218 мм; Вага: 15,6 кг</description>
+      <url>https://deye-energy.online/product/deye-sun-6k-sg06lp1-eu-bm2/</url>
+      <image>https://deye-energy.online/img/inverter-sun-6k-1.jpg</image>
+      <priceRUAH>36500</priceRUAH>
+      <stock>В наявності</stock>
+      <guarantee type="manufacturer">60</guarantee>
+      <param name="Країна виготовлення">Китай</param>
+      <param name="Оригінальність">Оригінал</param>
+      <condition>0</condition>
+      <shipping workdays="16:00" saturday="16:00" sunday="16:00">0</shipping>
+    </item>
+    <item>
+      <id>102</id>
+      <categoryId>2</categoryId>
+      <code>SE-F5 Pro-C</code>
+      <vendor>DEYE</vendor>
+      <name>SE-F5 Pro-C</name>
+      <description>Тип акумулятора: LiFePO4; Номінальна ємність: 100 Аг; Номінальна напруга: 51,2 В; Номінальна енергоємність: 5,12 кВт·год; Робоча напруга: 44,8–57,6 В; Рекомендований струм заряду/розряду: 50 А; Максимальний струм заряду/розряду: 100 А; Піковий струм: 150 А (2 хв.); Глибина розряду (DoD): 90%; Ресурс: понад 6000 циклів; Ступінь захисту: IP21; Комунікаційні порти: CAN 2.0, RS485; Габарити (Ш×В×Г): 404 × 547 × 141 мм; Вага: 44 кг</description>
+      <url>https://deye-energy.online/product/deye-se-f5-pro-c/</url>
+      <image>https://deye-energy.online/img/battery-se-f5pro-1.jpg</image>
+      <priceRUAH>36500</priceRUAH>
+      <stock>В наявності</stock>
+      <guarantee type="manufacturer">60</guarantee>
+      <param name="Країна виготовлення">Китай</param>
+      <param name="Оригінальність">Оригінал</param>
+      <condition>0</condition>
+      <shipping workdays="16:00" saturday="16:00" sunday="16:00">0</shipping>
+    </item>
+    <item>
+      <id>103</id>
+      <categoryId>2</categoryId>
+      <code>SE-G5.1 Pro-B</code>
+      <vendor>DEYE</vendor>
+      <name>SE-G5.1 Pro-B</name>
+      <description>Тип акумулятора: LiFePO4 (літій-залізо-фосфатний); Номінальна енергоємність: 5,12 кВт·год (5120 Вт·год); Корисна енергоємність: 4,6 кВт·год; Номінальна напруга: 51,2 В; Робочий діапазон напруги: 43,2–57,6 В; Ємність: 100 Аг (100 Ah); Рекомендований струм заряду/розряду: 50 А; Максимальний струм заряду/розряду: 100 А; Піковий струм: 150 А (до 2 хвилин при 25°C); Рекомендована глибина розряду (DoD): 90%; Кількість циклів: від 6000; Інтерфейси комунікації: CAN 2.0, RS485; Ступінь захисту корпусу: IP20; Система охолодження: природна; Температура заряджання: від 0°C до +55°C; Температура розряджання: від -20°C до +55°C; Температура зберігання: від 0°C до +35°C; Індикація: LED-індикатори рівня заряду та стану роботи; Габаритні розміри (Ш × В × Г): 440 × 133 × 540 мм; Вага: приблизно 45 кг; Встановлення: настінне, підлогове або в стандартну 19-дюймову стійку; Енергетична пропускна здатність: 16 МВт·год при 70% EOL</description>
+      <url>https://deye-energy.online/product/deye-se-g5-1-pro-b/</url>
+      <image>https://deye-energy.online/img/battery-se-g51-pro.jpg</image>
+      <priceRUAH>36500</priceRUAH>
+      <stock>В наявності</stock>
+      <guarantee type="manufacturer">60</guarantee>
+      <param name="Країна виготовлення">Китай</param>
+      <param name="Оригінальність">Оригінал</param>
+      <condition>0</condition>
+      <shipping workdays="16:00" saturday="16:00" sunday="16:00">0</shipping>
+    </item>
+    <item>
+      <id>104</id>
+      <categoryId>2</categoryId>
+      <code>SE-F16-C</code>
+      <vendor>DEYE</vendor>
+      <name>SE-F16-C</name>
+      <description>Технологія: Літій-залізо-фосфатна (LiFePO4); Тип батареї: Низьковольтна; Місткість батареї: 314 А·год; Номінальна напруга: 51,2 В; Діапазон робочої напруги: 44,8 - 57,6 В; Номінальна енергія: 16 кВт·год; Корисна енергія (90% DOD): 14,4 кВт·год; Струм заряду/розряду: 160 А; Піковий струм (10 сек): 300 А; Номінальна потужність: 11,7 кВт; Ступінь захисту корпусу: IP21; Індикатор стану: Світлодіод (SOC та режим); Розміри: 708×400×233 мм; Вага: 109 кг</description>
+      <url>https://deye-energy.online/product/deye-se-f16-c/</url>
+      <image>https://deye-energy.online/img/battery-se-f16.jpg</image>
+      <priceRUAH>84400</priceRUAH>
+      <stock>В наявності</stock>
+      <guarantee type="manufacturer">60</guarantee>
+      <param name="Країна виготовлення">Китай</param>
+      <param name="Оригінальність">Оригінал</param>
+      <condition>0</condition>
+      <shipping workdays="16:00" saturday="16:00" sunday="16:00">0</shipping>
+    </item>
+  </items>
+</price>
