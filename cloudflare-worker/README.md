@@ -23,6 +23,14 @@
 
 Токен никуда не пересылайте (в чаты, на почту): он должен быть только в Cloudflare. Если он утёк: @BotFather → `/revoke` → новый токен вставить в `TELEGRAM_BOT_TOKEN` → сделать новый деплой.
 
+## Если заказы не доходят
+
+1. Открыть `https://deye-orders.pages.dev/health`. Ответ `{"ok":true,...}` значит, что токен рабочий и бот может писать в группу. Если что-то не так, в `problem` будет причина:
+   - `token rejected by Telegram` — токен отозван или вставлен с ошибкой: взять актуальный в @BotFather (`/mybots` → бот → API Token), заменить `TELEGRAM_BOT_TOKEN`, сделать новый деплой;
+   - `group not reachable` — неверный `TELEGRAM_CHAT_ID` или бота удалили из группы;
+   - `members cannot write in this group` / `bot cannot post in the group` — сделать бота админом группы.
+2. Если `/health` в порядке, а заказ не уходит, на странице корзины в DevTools → Console будет строка `Order delivery failed:` с кодом и причиной (`too_many_requests` — сработало ограничение 6 сообщений за 10 минут с одного IP).
+
 ## Защита
 
 - Принимаются запросы только со страниц `deye-energy.online`.
