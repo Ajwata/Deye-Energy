@@ -287,10 +287,10 @@
         successBox.hidden = false;
         successBox.scrollIntoView({ block: 'center' });
       })
-      .catch(function () {
+      .catch(function (err) {
         submitBtn.disabled = false;
         submitLabel.textContent = 'Підтвердити замовлення';
-        showError('Не вдалося надіслати замовлення. Спробуйте ще раз або зателефонуйте нам: 050 34 87 090.');
+        showError('Не вдалося надіслати замовлення. Спробуйте ще раз або зателефонуйте нам: 050 34 87 090.' + window.DeyeOrders.errorNote(err));
       });
   });
 

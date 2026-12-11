@@ -12,21 +12,47 @@
   // ===================================================================
   var ORDER_ENDPOINT = 'https://deye-orders.pages.dev/';
 
-  // Resolves when the message reached Telegram, rejects otherwise
+  // Resolves when the message reached Telegram. Rejects with err.code: "NET" when the endpoint could not
+  // be reached at all (no connection, or a provider or antivirus blocking pages.dev), otherwise the HTTP
+  // status and the endpoint's reason, e.g. "429" (too many attempts) or "400 phone".
   function sendOrder(payload) {
-    return fetch(ORDER_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) {
+    var body = JSON.stringify(payload);
+    function attempt(retries) {
+      return fetch(ORDER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body
+      }).catch(function (e) {
+        if (retries > 0) {
+          return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return attempt(retries - 1); });
+        }
+        console.error('Order endpoint unreachable:', ORDER_ENDPOINT, e && e.message);
+        var err = new Error('Order endpoint unreachable');
+        err.code = 'NET';
+        throw err;
+      });
+    }
+    return attempt(1).then(function (res) {
+      if (res.ok) return;
+      return res.text().catch(function () { return ''; }).then(function (text) {
         // Visible in DevTools -> Console: {"ok":false,"error":"..."} from the endpoint
-        res.text().then(function (body) { console.error('Order delivery failed:', res.status, body); }).catch(function () {});
-        throw new Error('Order delivery failed');
-      }
+        console.error('Order delivery failed:', res.status, text);
+        var reason = '';
+        try { reason = JSON.parse(text).error || ''; } catch (e) { /* not JSON */ }
+        var err = new Error('Order delivery failed');
+        err.code = String(res.status) + (reason ? ' ' + reason : '');
+        throw err;
+      });
     });
   }
-  window.DeyeOrders = { send: sendOrder };
+
+  // Ending for the error message, so a buyer's screenshot shows what went wrong
+  function orderErrorNote(err) {
+    var code = (err && err.code) || 'JS';
+    if (code.indexOf('429') === 0) return ' Забагато спроб поспіль: зачекайте 10 хвилин. (Код: 429)';
+    return ' (Код помилки: ' + code + ')';
+  }
+  window.DeyeOrders = { send: sendOrder, errorNote: orderErrorNote };
 
   // Mobile nav toggle
   var header = document.querySelector('.site-header');
@@ -218,10 +244,10 @@
           if (window.fbq) window.fbq('track', 'Lead');
           showSuccess();
         })
-        .catch(function () {
+        .catch(function (err) {
           orderSubmitBtn.disabled = false;
           orderSubmitLabel.textContent = 'Надіслати заявку';
-          orderError.textContent = 'Не вдалося надіслати заявку. Напишіть нам у Telegram або зателефонуйте, будь ласка.';
+          orderError.textContent = 'Не вдалося надіслати заявку. Напишіть нам у Telegram або зателефонуйте, будь ласка.' + orderErrorNote(err);
           orderError.hidden = false;
         });
     });
