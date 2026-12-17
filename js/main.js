@@ -4,35 +4,52 @@
   // ===================================================================
   // Where requests (order form) and orders (cart) are delivered.
   //
-  // The endpoint is cloudflare-worker/worker.js, deployed as the Cloudflare
-  // Pages project "deye-orders" (as _worker.js). It checks the data, formats
-  // the message and sends it to the Telegram group. The bot token is stored
-  // only there, as a secret — never put it in this file.
-  // (*.workers.dev did not open from a Ukrainian home network, pages.dev did.)
+  // The endpoint is cloudflare-worker/worker.js. It checks the data, formats the message and sends it
+  // to the Telegram group. The bot token is stored only in Cloudflare, as a secret — never put it here.
+  //
+  // The same code runs at two addresses, because Ukrainian providers block one or the other:
+  // one home network could not open *.workers.dev, a buyer's network could not open *.pages.dev.
+  // When an address cannot be reached the next one is tried, and the one that worked is tried first
+  // next time on this device.
+  //   pages.dev   — Cloudflare Pages project "deye-orders" (deployed as _worker.js)
+  //   workers.dev — Cloudflare Worker "deye-orders"
+  // Both need the same TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (see cloudflare-worker/README.md).
   // ===================================================================
-  var ORDER_ENDPOINT = 'https://deye-orders.pages.dev/';
+  var ORDER_ENDPOINTS = ['https://deye-orders.pages.dev/', 'https://deye-orders.ajwata0418.workers.dev/'];
+  var ENDPOINT_KEY = 'deye-order-endpoint';
 
-  // Resolves when the message reached Telegram. Rejects with err.code: "NET" when the endpoint could not
-  // be reached at all (no connection, or a provider or antivirus blocking pages.dev), otherwise the HTTP
+  function endpointsInOrder() {
+    var preferred = null;
+    try { preferred = localStorage.getItem(ENDPOINT_KEY); } catch (e) { /* storage blocked */ }
+    if (ORDER_ENDPOINTS.indexOf(preferred) <= 0) return ORDER_ENDPOINTS.slice();
+    return [preferred].concat(ORDER_ENDPOINTS.filter(function (u) { return u !== preferred; }));
+  }
+
+  // Resolves when the message reached Telegram. Rejects with err.code: "NET" when no address could
+  // be reached at all (no connection, or a provider or antivirus blocking them), otherwise the HTTP
   // status and the endpoint's reason, e.g. "429" (too many attempts) or "400 phone".
   function sendOrder(payload) {
     var body = JSON.stringify(payload);
-    function attempt(retries) {
-      return fetch(ORDER_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body
-      }).catch(function (e) {
-        if (retries > 0) {
-          return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(function () { return attempt(retries - 1); });
-        }
-        console.error('Order endpoint unreachable:', ORDER_ENDPOINT, e && e.message);
-        var err = new Error('Order endpoint unreachable');
+    var urls = endpointsInOrder();
+    // every address once, then once more after a pause (the connection may have dropped for a moment)
+    var attempts = urls.concat(urls);
+    function attempt(i) {
+      var url = attempts[i];
+      var pause = i === urls.length ? new Promise(function (resolve) { setTimeout(resolve, 1500); }) : Promise.resolve();
+      return pause.then(function () {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body });
+      }).then(function (res) {
+        try { localStorage.setItem(ENDPOINT_KEY, url); } catch (e) { /* storage blocked */ }
+        return res;
+      }, function (e) {
+        console.error('Order endpoint unreachable:', url, e && e.message);
+        if (i + 1 < attempts.length) return attempt(i + 1);
+        var err = new Error('Order endpoints unreachable');
         err.code = 'NET';
         throw err;
       });
     }
-    return attempt(1).then(function (res) {
+    return attempt(0).then(function (res) {
       if (res.ok) return;
       return res.text().catch(function () { return ''; }).then(function (text) {
         // Visible in DevTools -> Console: {"ok":false,"error":"..."} from the endpoint
