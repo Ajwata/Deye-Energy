@@ -4,10 +4,13 @@
 
 ## Где работает
 
-- Cloudflare Pages, проект **deye-orders**, адрес `https://deye-orders.pages.dev/` (аккаунт Ajwata0418).
-- Этот адрес прописан в `js/main.js` в `ORDER_ENDPOINT`.
-- Pages выбран вместо Workers, потому что `*.workers.dev` не открывался у украинского провайдера (DNS отдавал 127.0.0.1), а `*.pages.dev` открывается.
-- Worker `deye-orders` на workers.dev тоже существует, но сайт его не использует.
+Украинские провайдеры блокируют целиком бесплатные домены хостингов: у одного не открывался `*.workers.dev`, у другого `*.pages.dev`. Поэтому один и тот же код работает на трёх адресах, а сайт (`ORDER_ENDPOINTS` в `js/main.js`) пробует их по очереди и запоминает тот, что сработал:
+
+1. `https://orders.deye-energy.online/` — домен магазина. В GoDaddy (DNS домена) запись CNAME `orders` → `deye-orders.pages.dev`, в Cloudflare это Custom domain проекта Pages. Его провайдеры не блокируют: если открывается сайт, открывается и он.
+2. `https://deye-orders.pages.dev/` — Cloudflare Pages, проект **deye-orders** (аккаунт Ajwata0418).
+3. `https://deye-orders.ajwata0418.workers.dev/` — Cloudflare Worker **deye-orders**. У него свой код и свои переменные: при изменениях обновлять отдельно (Workers & Pages → deye-orders (Worker) → Edit code → вставить `worker.js` → Deploy; Settings → Variables and secrets).
+
+Проверка с телефона покупателя: https://deye-energy.online/perevirka.html показывает, какие адреса открываются из его сети.
 
 ## Переменные (Pages → deye-orders → Settings → Variables and secrets, Production)
 
