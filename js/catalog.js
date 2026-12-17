@@ -34,6 +34,14 @@ window.DEYE_CATALOG = {
       "weightKg": 109,
       "photo": "/img/battery-se-f16.jpg",
       "url": "/product/deye-se-f16-c/"
+    },
+    "deye-se-f16-max-h": {
+      "name": "Акумуляторна батарея DEYE 16 кВт·год з підігрівом",
+      "model": "SE-F16 MAX-H",
+      "priceUah": 89000,
+      "weightKg": 118,
+      "photo": "/img/battery-se-f16-max-h-1.jpg",
+      "url": "/product/deye-se-f16-max-h/"
     }
   }
 };

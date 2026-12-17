@@ -230,6 +230,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .grid{ display:grid; gap: 24px; }
 .grid-4{ grid-template-columns: repeat(4, 1fr); }
 .grid-3{ grid-template-columns: repeat(3, 1fr); }
+/* product cards: same widths as grid-4, but an incomplete last row is centred */
+.product-grid{ display:flex; flex-wrap:wrap; justify-content:center; }
+.product-grid > *{ flex: 0 0 calc((100% - 3 * 24px) / 4); min-width:0; }
 
 /* Feature / trust cards */
 .feature-card, .trust-card{
@@ -720,6 +723,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 @media (max-width: 1024px){
   .grid-4{ grid-template-columns: repeat(2, 1fr); }
   .grid-3{ grid-template-columns: repeat(2, 1fr); }
+  .product-grid > *{ flex-basis: calc((100% - 24px) / 2); }
   .kit-card{ grid-template-columns: 1fr; }
   .kit-photos{ grid-template-columns: 1fr 1fr; }
   .assortment{ grid-template-columns: 1fr; text-align:center; }
@@ -765,6 +769,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
   .section{ padding: 64px 0; }
   .hero{ padding: 64px 0 72px; }
   .grid-4, .grid-3{ grid-template-columns: 1fr; }
+  .product-grid > *{ flex-basis: 100%; }
   .kit-photos{ grid-template-columns: 1fr 1fr; }
   .kit-body{ padding: 28px 22px; }
   .kit-total{ flex-direction:column; align-items:flex-start; }

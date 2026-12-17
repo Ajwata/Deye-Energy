@@ -88,6 +88,25 @@
       "photos": [
         { "src": "img/battery-se-f16.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C" }
       ]
+    },
+    {
+      "slug": "deye-se-f16-max-h",
+      "feedId": "105",
+      "category": "batteries",
+      "vendor": "DEYE",
+      "model": "SE-F16 MAX-H",
+      "name": "Акумуляторна батарея DEYE 16 кВт·год з підігрівом",
+      "cardTitle": "Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год з&nbsp;підігрівом",
+      "subtitle": "Низьковольтна, з підігрівом",
+      "fullName": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год з підігрівом SE-F16 MAX-H",
+      "priceUsd": 1950,
+      "stock": "В наявності",
+      "warrantyMonths": 60,
+      "weightKg": 118,
+      "photos": [
+        { "src": "img/battery-se-f16-max-h-1.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год з підігрівом SE-F16 MAX-H" },
+        { "src": "img/battery-se-f16-max-h-2.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год з підігрівом SE-F16 MAX-H, вигляд спереду" }
+      ]
     }
   ]
 }
