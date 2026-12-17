@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перевірка з'єднання — Pure Energy</title>
+<meta name="robots" content="noindex">
+<!--
+  Connection check for buyers whose orders fail with "Код помилки: NET".
+  Opens every address the checkout depends on (and possible alternatives for the order endpoint)
+  and shows which ones this device can reach. Sends no order and no personal data.
+  Self-contained on purpose: no fonts or scripts from other hosts.
+-->
+<style>
+  body{ margin:0; font:16px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:#f4f7f5; color:#0b1f16; }
+  main{ max-width:560px; margin:0 auto; padding:24px 18px 40px; }
+  h1{ font-size:1.35rem; margin:0 0 6px; }
+  p{ margin:0 0 16px; color:#3c5a4b; }
+  ol{ list-style:none; padding:0; margin:0 0 18px; }
+  li{ display:flex; justify-content:space-between; gap:12px; background:#fff; border:1px solid #d6e5dc; border-radius:12px; padding:12px 14px; margin-bottom:8px; }
+  .st{ font-weight:700; white-space:nowrap; }
+  .ok{ color:#15803d; } .bad{ color:#b91c1c; } .wait{ color:#8a9a91; }
+  .small{ font-size:.8rem; color:#6b8578; word-break:break-all; }
+  #summary{ font-weight:700; font-size:1.05rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Перевірка з'єднання</h1>
+  <p>Сторінка перевіряє, чи відкриваються з цього пристрою сервіси, через які надсилаються замовлення. Нічого не надсилається. Дочекайтеся кінця перевірки й надішліть нам знімок екрана.</p>
+  <ol id="list"></ol>
+  <p id="summary" class="wait">Перевіряємо…</p>
+  <p class="small" id="meta"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var TIMEOUT_MS = 15000;
+  // [label, url, how]: "cors" expects a readable answer, "post" sends an empty order (rejected by the
+  // endpoint without reaching Telegram), "np" asks Nova Poshta for a city, "reach" only checks the host answers
+  var CHECKS = [
+    ['1. Сайт', '/robots.txt?' + Date.now(), 'cors'],
+    ['2. Сервер замовлень', 'https://deye-orders.pages.dev/', 'post'],
+    ['3. pages.dev', 'https://deye-orders.pages.dev/health', 'reach'],
+    ['4. workers.dev', 'https://deye-orders.ajwata0418.workers.dev/', 'reach'],
+    ['5. Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace', 'reach'],
+    ['6. Google', 'https://script.google.com/', 'reach'],
+    ['7. Нова пошта', 'https://api.novaposhta.ua/v2.0/json/', 'np']
+  ];
+  var list = document.getElementById('list');
+
+  function withTimeout(promise) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('timeout')); }, TIMEOUT_MS);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function request(url, how) {
+    if (how === 'reach') return fetch(url, { mode: 'no-cors', cache: 'no-store' }).then(function () { return ''; });
+    if (how === 'post') {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+        .then(function (r) { return r.text().then(function (t) {
+          if (r.status === 400 && /"name"/.test(t)) return '';
+          throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 60));
+        }); });
+    }
+    if (how === 'np') {
+      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ apiKey: '', modelName: 'Address', calledMethod: 'searchSettlements', methodProperties: { CityName: 'Львів', Limit: '1', Page: '1' } }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j.success) throw new Error((j.errors || []).join('; ')); return ''; });
+    }
+    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return ''; });
+  }
+
+  var results = [];
+  function run(i) {
+    if (i >= CHECKS.length) return finish();
+    var c = CHECKS[i];
+    var li = document.createElement('li');
+    li.innerHTML = '<span></span><span class="st wait">…</span>';
+    li.firstChild.textContent = c[0];
+    list.appendChild(li);
+    var t0 = Date.now();
+    withTimeout(request(c[1], c[2])).then(function () {
+      var s = ((Date.now() - t0) / 1000).toFixed(1);
+      li.lastChild.className = 'st ok';
+      li.lastChild.textContent = 'OK · ' + s + ' с';
+      results.push(true);
+    }, function (e) {
+      li.lastChild.className = 'st bad';
+      li.lastChild.textContent = e && e.message === 'timeout' ? 'НЕ ВІДПОВІДАЄ' : 'ПОМИЛКА';
+      var note = document.createElement('div');
+      note.className = 'small';
+      note.textContent = (e && e.message) || '';
+      li.firstChild.appendChild(note);
+      results.push(false);
+    }).then(function () { run(i + 1); });
+  }
+
+  function finish() {
+    var summary = document.getElementById('summary');
+    var orderOk = results[1];
+    summary.className = orderOk ? 'ok' : 'bad';
+    summary.textContent = orderOk
+      ? 'Сервер замовлень доступний — замовлення мають надсилатися.'
+      : 'Сервер замовлень з цього пристрою недоступний. Надішліть нам, будь ласка, знімок цього екрана.';
+  }
+
+  document.getElementById('meta').textContent = new Date().toLocaleString('uk-UA') + ' · ' + navigator.userAgent;
+  run(0);
+})();
+</script>
+</body>
+</html>
