@@ -7,15 +7,21 @@
   // The endpoint is cloudflare-worker/worker.js. It checks the data, formats the message and sends it
   // to the Telegram group. The bot token is stored only in Cloudflare, as a secret — never put it here.
   //
-  // The same code runs at two addresses, because Ukrainian providers block one or the other:
+  // The same code runs at several addresses, because Ukrainian providers block whole hosting domains:
   // one home network could not open *.workers.dev, a buyer's network could not open *.pages.dev.
   // When an address cannot be reached the next one is tried, and the one that worked is tried first
   // next time on this device.
+  //   orders.deye-energy.online — the shop's own domain: a CNAME at GoDaddy to deye-orders.pages.dev
+  //               (a Pages custom domain), tried first, since a network that opens the site opens it too
   //   pages.dev   — Cloudflare Pages project "deye-orders" (deployed as _worker.js)
-  //   workers.dev — Cloudflare Worker "deye-orders"
-  // Both need the same TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (see cloudflare-worker/README.md).
+  //   workers.dev — Cloudflare Worker "deye-orders" (separate code and variables, update it too)
+  // Both Cloudflare projects need the same TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (see cloudflare-worker/README.md).
   // ===================================================================
-  var ORDER_ENDPOINTS = ['https://deye-orders.pages.dev/', 'https://deye-orders.ajwata0418.workers.dev/'];
+  var ORDER_ENDPOINTS = [
+    'https://orders.deye-energy.online/',
+    'https://deye-orders.pages.dev/',
+    'https://deye-orders.ajwata0418.workers.dev/'
+  ];
   var ENDPOINT_KEY = 'deye-order-endpoint';
 
   function endpointsInOrder() {

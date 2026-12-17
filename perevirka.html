@@ -40,7 +40,9 @@
   // endpoint without reaching Telegram), "np" asks Nova Poshta for a city, "reach" only checks the host answers
   var CHECKS = [
     ['1. Сайт', '/robots.txt?' + Date.now(), 'cors'],
-    ['2. Сервер замовлень', 'https://deye-orders.pages.dev/', 'post'],
+    ['2. Сервер замовлень (домен магазину)', 'https://orders.deye-energy.online/', 'post'],
+    ['2а. Сервер замовлень (pages.dev)', 'https://deye-orders.pages.dev/', 'post'],
+    ['2б. Сервер замовлень (workers.dev)', 'https://deye-orders.ajwata0418.workers.dev/', 'post'],
     ['3. pages.dev', 'https://deye-orders.pages.dev/health', 'reach'],
     ['4. workers.dev', 'https://deye-orders.ajwata0418.workers.dev/', 'reach'],
     ['5. Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace', 'reach'],
@@ -101,7 +103,7 @@
 
   function finish() {
     var summary = document.getElementById('summary');
-    var orderOk = results[1];
+    var orderOk = results[1] || results[2] || results[3]; // the site uses whichever of them opens
     summary.className = orderOk ? 'ok' : 'bad';
     summary.textContent = orderOk
       ? 'Сервер замовлень доступний — замовлення мають надсилатися.'
