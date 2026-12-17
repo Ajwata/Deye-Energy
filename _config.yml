@@ -1,0 +1,6 @@
+# GitHub Pages settings (the site is plain HTML; Jekyll only copies the files).
+# Source and service files stay in the repository but are not published on the site.
+exclude:
+  - src
+  - tools
+  - cloudflare-worker
