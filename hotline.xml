@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <price>
-  <date>2026-12-21 15:00</date>
+  <date>2026-12-22 14:43</date>
   <firmName>Pure Energy</firmName>
   <firmId>43787</firmId>
   <delivery id="1" type="warehouse" carrier="NP" cost="null" />
@@ -75,7 +75,7 @@
       <description>Технологія: Літій-залізо-фосфатна (LiFePO4); Тип батареї: Низьковольтна; Місткість батареї: 314 А·год; Номінальна напруга: 51,2 В; Діапазон робочої напруги: 44,8 - 57,6 В; Номінальна енергія: 16 кВт·год; Корисна енергія (90% DOD): 14,4 кВт·год; Струм заряду/розряду: 160 А; Піковий струм (10 сек): 300 А; Номінальна потужність: 11,7 кВт; Ступінь захисту корпусу: IP21; Індикатор стану: Світлодіод (SOC та режим); Розміри: 708×400×233 мм; Вага: 109 кг</description>
       <url>https://deye-energy.online/product/deye-se-f16-c/</url>
       <image>https://deye-energy.online/img/battery-se-f16.jpg</image>
-      <priceRUAH>84200</priceRUAH>
+      <priceRUAH>84000</priceRUAH>
       <stock>В наявності</stock>
       <guarantee type="manufacturer">60</guarantee>
       <param name="Країна виготовлення">Китай</param>
@@ -92,7 +92,7 @@
       <description>Тип акумулятора: LiFePO4; Тип батареї: Низьковольтна; Номінальна енергоємність: 16 кВт·год; Номінальна ємність: 314 Аг; Номінальна напруга: 51,2 В; Діапазон робочої напруги: 44,8–57,6 В; Номінальна потужність: 11,8 кВт; Максимальний струм заряду: 160 А; Рекомендований струм розряду: 157 А; Максимальний струм відключення: 280 А; Підігрів: Вбудований; Температура заряджання: від -20 до +55 °C (з підігрівом); Температура розряджання: від -20 до +55 °C; Температура зберігання: від 0 до +55 °C; Ресурс: не менше 8000 циклів (70% ємності); Паралельне підключення: до 32 батарей, до 64 з CAN-Bridge; Розміри: 244,5×464×914 мм; Вага: 118 кг</description>
       <url>https://deye-energy.online/product/deye-se-f16-max-h/</url>
       <image>https://deye-energy.online/img/battery-se-f16-max-h-1.jpg</image>
-      <priceRUAH>88700</priceRUAH>
+      <priceRUAH>88600</priceRUAH>
       <stock>В наявності</stock>
       <guarantee type="manufacturer">60</guarantee>
       <param name="Країна виготовлення">Китай</param>
