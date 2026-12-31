@@ -97,20 +97,26 @@
     });
   }
 
-  // Respect reduced-motion: freeze hero video on its poster frame
+  // Hero background video: only on wide screens, without reduced motion or data saver.
+  // Phones keep the poster image, so the first screen loads faster on mobile internet.
   var heroVideo = document.querySelector('.hero-video');
-  if (heroVideo) {
+  if (heroVideo && heroVideo.getAttribute('data-src')) {
+    var wideScreen = window.matchMedia('(min-width: 801px)');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var applyMotionPref = function (mq) {
-      if (mq.matches) {
-        heroVideo.pause();
-        heroVideo.removeAttribute('autoplay');
-      } else {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var syncHeroVideo = function () {
+      if (wideScreen.matches && !reduceMotion.matches && !saveData) {
+        if (!heroVideo.getAttribute('src')) heroVideo.setAttribute('src', heroVideo.getAttribute('data-src'));
         heroVideo.play().catch(function () {});
+      } else if (heroVideo.getAttribute('src')) {
+        heroVideo.pause();
       }
     };
-    applyMotionPref(reduceMotion);
-    reduceMotion.addEventListener('change', applyMotionPref);
+    syncHeroVideo();
+    [wideScreen, reduceMotion].forEach(function (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', syncHeroVideo);
+      else if (mq.addListener) mq.addListener(syncHeroVideo);
+    });
   }
 
   // Mobile sticky CTA: only show once the user has scrolled past the hero's own buttons
@@ -311,26 +317,4 @@
   // Footer year
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  // Countdown to end of current week (Sunday 23:59 local time)
-  var countdownEl = document.getElementById('countdown-text');
-  if (countdownEl) {
-    var now = new Date();
-    var endOfWeek = new Date(now);
-    var day = now.getDay(); // 0 = Sunday
-    var daysUntilSunday = day === 0 ? 0 : 7 - day;
-    endOfWeek.setDate(now.getDate() + daysUntilSunday);
-    endOfWeek.setHours(23, 59, 0, 0);
-
-    var diffMs = endOfWeek - now;
-    var diffDays = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-
-    function pluralDays(n) {
-      if (n % 10 === 1 && n % 100 !== 11) return n + ' день';
-      if ([2, 3, 4].indexOf(n % 10) !== -1 && [12, 13, 14].indexOf(n % 100) === -1) return n + ' дні';
-      return n + ' днів';
-    }
-
-    countdownEl.textContent = diffDays <= 0 ? 'сьогодні' : 'ще ' + pluralDays(diffDays);
-  }
 })();

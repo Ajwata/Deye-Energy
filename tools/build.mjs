@@ -422,10 +422,22 @@ function replaceBetween(source, name, content) {
   return source.slice(0, a + start.length) + '\n' + content + '\n' + indent + source.slice(b);
 }
 
+// Fills <span ATTR>…</span> (no nested tags inside) with content.
+function replaceSpan(source, attr, content) {
+  const re = new RegExp(`(<span ${attr}>)[^<]*(</span>)`);
+  if (!re.test(source)) throw new Error(`<span ${attr}> not found`);
+  return source.replace(re, (m, open, close) => open + content + close);
+}
+
 let index = readText('index.html');
 index = replaceBetween(index, 'HEADER', header(''));
 index = replaceBetween(index, 'PRODUCTS', products.map(productCard).join('\n\n'));
 index = replaceBetween(index, 'FOOTER', footer(''));
+index = replaceSpan(index, 'data-min-price', priceHtml(Math.min(...products.map((p) => p.priceUah))));
+const rateText = String(rate.usdSale).replace('.', ',') + '&nbsp;грн/$';
+index = replaceSpan(index, 'data-rate-note', rate.fixed
+  ? `Ціни в гривнях зафіксовані за курсом ${rateText}.`
+  : `Ціни в гривнях розраховані за курсом ${rateText}.`);
 setOutput('index.html', withFavicon(index));
 
 for (const rel of ['privacy.html', '404.html']) {

@@ -96,33 +96,43 @@
 
 <!-- ===================== HERO ===================== -->
 <section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true">
-    <source src="img/background.mp4" type="video/mp4">
-  </video>
+  <video class="hero-video" muted loop playsinline preload="none" poster="img/hero-poster.jpg" data-src="img/background.mp4" aria-hidden="true"></video>
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-inner">
-    <h1>Світло зникає — а у вас все працює як завжди</h1>
-    <p class="hero-sub">Один комплект DEYE — і більше жодних свічок, павербанків та тривоги через відключення. Підберемо потужність під вашу квартиру, будинок чи бізнес. <strong style="color:#fff">Резервне живлення</strong></p>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>В наявності · відправка Новою поштою</p>
+      <h1>Інвертори та акумулятори DEYE <span class="hero-price">від <span data-min-price>34&nbsp;500&nbsp;грн</span></span></h1>
+      <p class="hero-sub">Світло зникає — а у вас все працює як завжди. Підберемо комплект під квартиру, будинок чи бізнес за 10 хвилин.</p>
 
-    <ul class="hero-checks">
-      <li><svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Світло, інтернет, опалення та побутова техніка працюють навіть під час відключень</li>
-      <li><svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Інвертори та акумулятори різної потужності — від квартири до великого бізнесу</li>
-      <li><svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Підберемо систему під ваші потреби за 10 хвилин</li>
-      <li><svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Доставка по всій Україні</li>
-      <li><svg viewBox="0 0 24 24" class="check-icon"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Гарантія виробника 5 років і підтримка після покупки</li>
-    </ul>
+      <ul class="hero-points">
+        <li><svg viewBox="0 0 24 24" class="check-icon" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Гарантія 5 років</li>
+        <li><svg viewBox="0 0 24 24" class="check-icon" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Доставка по Україні</li>
+        <li><svg viewBox="0 0 24 24" class="check-icon" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Післяплата</li>
+      </ul>
 
-    <div class="hero-actions">
-      <a href="viber://chat?number=%2B380503487090" class="btn btn-accent btn-lg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
-        Написати у Viber
-      </a>
-      <a href="tel:+380503487090" class="btn btn-ghost btn-lg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        050 34 87 090
-      </a>
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-accent btn-lg">
+          Переглянути ціни
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <button type="button" class="btn btn-ghost btn-lg" data-order-open data-order-product="Консультація: підбір потрібної потужності інвертора та акумулятора">
+          Підібрати потужність
+        </button>
+      </div>
+      <p class="hero-contact">Або одразу: <a href="tel:+380503487090">050&nbsp;34&nbsp;87&nbsp;090</a> · <a href="viber://chat?number=%2B380503487090">Viber</a></p>
     </div>
+
+    <a class="hero-visual" href="#products" tabindex="-1" aria-hidden="true">
+      <span class="hero-visual-photos">
+        <img src="img/inverter-sun-6k-1.jpg" alt="" width="580" height="580">
+        <img src="img/battery-se-f5pro-1.jpg" alt="" width="630" height="630">
+      </span>
+      <span class="hero-visual-caption">
+        <span class="stock-badge">В наявності</span>
+        <span class="hero-visual-title">Гібридний інвертор DEYE 6&nbsp;кВт і акумулятори LiFePO₄</span>
+      </span>
+    </a>
   </div>
 </section>
 
@@ -131,7 +141,7 @@
   <div class="container">
     <div class="section-head">
       <h2 class="section-title">Обладнання в наявності</h2>
-      <p class="section-lead">Спеціальна пропозиція діє <span id="countdown-text">до кінця тижня</span>. Залишок уточнюйте в Telegram або за телефоном.</p>
+      <p class="section-lead"><span data-rate-note>Ціни в гривнях зафіксовані за курсом 45,9&nbsp;грн/$.</span> Залишок уточнюйте в Telegram або за телефоном.</p>
       <button type="button" class="btn btn-accent btn-lg" data-order-open data-order-product="Консультація: підбір потрібної потужності інвертора та акумулятора">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         Підібрати потрібну потужність
@@ -241,6 +251,44 @@
   </div>
 </section>
 
+<!-- ===================== WHY US ===================== -->
+<section class="section section-alt" id="why-us">
+  <div class="container">
+    <h2 class="section-title">Чому нам довіряють</h2>
+    <p class="section-lead">Працюємо з 2024 року та щодня допомагаємо клієнтам по всій Україні залишатись з електрикою під час відключень.</p>
+    <div class="grid grid-4">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        </div>
+        <h3>Підбір рішення за 10 хвилин</h3>
+        <p>Ставимо кілька уточнюючих запитань і одразу пропонуємо оптимальний варіант.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3>Гарантія виробника</h3>
+        <p>5 років гарантії від виробника і наша підтримка на всьому шляху використання обладнання.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
+        </div>
+        <h3>Доставка по всій Україні</h3>
+        <p>Працюємо з клієнтами в будь-якому регіоні країни.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 13.5a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V19.5a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H4.5a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H10a1.65 1.65 0 0 0 1-1.51V4.5a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V10a1.65 1.65 0 0 0 1.51 1H19.5a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </div>
+        <h3>Консультація та допомога</h3>
+        <p>Допоможемо розібратись у виборі — без тиску, простою мовою.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== WHAT WE SELL ===================== -->
 <section class="section" id="what-we-sell">
   <div class="container">
@@ -283,44 +331,6 @@
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round"/></svg>сонячними панелями</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="16" height="12" rx="2"/><path d="M19 12h2v4h-2"/></svg>акумуляторами</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h2M6 14h2"/></svg>генератором</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== WHY US ===================== -->
-<section class="section section-alt" id="why-us">
-  <div class="container">
-    <h2 class="section-title">Чому нам довіряють</h2>
-    <p class="section-lead">Працюємо з 2024 року та щодня допомагаємо клієнтам по всій Україні залишатись з електрикою під час відключень.</p>
-    <div class="grid grid-4">
-      <div class="trust-card">
-        <div class="trust-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-        </div>
-        <h3>Підбір рішення за 10 хвилин</h3>
-        <p>Ставимо кілька уточнюючих запитань і одразу пропонуємо оптимальний варіант.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3>Гарантія виробника</h3>
-        <p>5 років гарантії від виробника і наша підтримка на всьому шляху використання обладнання.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7a1 1 0 0 1 1-1h9v10"/><path d="M13 10h4l3 3v3h-2"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17.5" cy="17.5" r="1.7"/></svg>
-        </div>
-        <h3>Доставка по всій Україні</h3>
-        <p>Працюємо з клієнтами в будь-якому регіоні країни.</p>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 13.5a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V19.5a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H4.5a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H10a1.65 1.65 0 0 0 1-1.51V4.5a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V10a1.65 1.65 0 0 0 1.51 1H19.5a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
-        </div>
-        <h3>Консультація та допомога</h3>
-        <p>Допоможемо розібратись у виборі — без тиску, простою мовою.</p>
       </div>
     </div>
   </div>
