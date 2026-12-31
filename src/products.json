@@ -21,7 +21,7 @@
       "cardTitle": "Гібридний інвертор<br>DEYE 6&nbsp;кВт",
       "subtitle": "Низьковольтний однофазний",
       "fullName": "Низьковольтний однофазний гібридний інвертор DEYE 6 кВт SUN-6K-SG06LP1-EU-BM2",
-      "priceUsd": 800,
+      "priceUsd": 750,
       "oldPriceUsd": 870,
       "stock": "В наявності",
       "warrantyMonths": 60,
@@ -41,7 +41,7 @@
       "cardTitle": "Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год",
       "subtitle": "Низьковольтна",
       "fullName": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-F5 Pro-C",
-      "priceUsd": 800,
+      "priceUsd": 750,
       "oldPriceUsd": 850,
       "stock": "В наявності",
       "warrantyMonths": 60,
@@ -61,32 +61,13 @@
       "cardTitle": "Акумуляторна батарея<br>DEYE 5,1&nbsp;кВт·год",
       "subtitle": "Низьковольтна",
       "fullName": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B",
-      "priceUsd": 800,
+      "priceUsd": 750,
       "oldPriceUsd": 850,
       "stock": "В наявності",
       "warrantyMonths": 60,
       "weightKg": 45,
       "photos": [
         { "src": "img/battery-se-g51-pro.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 5,1 кВт·год SE-G5.1 Pro-B", "wide": true }
-      ]
-    },
-    {
-      "slug": "deye-se-f16-c",
-      "feedId": "104",
-      "category": "batteries",
-      "vendor": "DEYE",
-      "model": "SE-F16-C",
-      "name": "Акумуляторна батарея DEYE 16 кВт·год",
-      "cardTitle": "Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год",
-      "subtitle": "Низьковольтна",
-      "fullName": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C",
-      "priceUsd": 1850,
-      "oldPriceUsd": 1900,
-      "stock": "В наявності",
-      "warrantyMonths": 60,
-      "weightKg": 109,
-      "photos": [
-        { "src": "img/battery-se-f16.jpg", "alt": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год SE-F16-C" }
       ]
     },
     {
@@ -99,7 +80,7 @@
       "cardTitle": "Акумуляторна батарея<br>DEYE 16&nbsp;кВт·год з&nbsp;підігрівом",
       "subtitle": "Низьковольтна, з підігрівом",
       "fullName": "Низьковольтна акумуляторна батарея DEYE 16 кВт·год з підігрівом SE-F16 MAX-H",
-      "priceUsd": 1950,
+      "priceUsd": 1860,
       "stock": "В наявності",
       "warrantyMonths": 60,
       "weightKg": 118,

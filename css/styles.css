@@ -230,15 +230,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible{
 .grid{ display:grid; gap: 24px; }
 .grid-4{ grid-template-columns: repeat(4, 1fr); }
 .grid-3{ grid-template-columns: repeat(3, 1fr); }
-/* product cards: five in a row on wide screens, 3 + 2 on medium ones; an incomplete row is centred */
-.product-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
-.product-grid > *{ flex: 0 0 calc((100% - 4 * 18px) / 5); min-width:0; }
-@media (max-width: 1199px){
-  .product-grid{ gap:24px; }
-  .product-grid > *{ flex-basis: calc((100% - 2 * 24px) / 3); }
-}
-@media (max-width: 800px){
+/* product cards: four in a row (2 on tablets); with five or more products, five in a row on wide
+   screens and 3 + 2 on medium ones. An incomplete row is centred. */
+.product-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:24px; }
+.product-grid > *{ flex: 0 0 calc((100% - 3 * 24px) / 4); min-width:0; }
+@media (max-width: 1024px){
   .product-grid > *{ flex-basis: calc((100% - 24px) / 2); }
+}
+@media (min-width: 1200px){
+  .product-grid:has(> :nth-child(5)){ gap:18px; }
+  .product-grid:has(> :nth-child(5)) > *{ flex-basis: calc((100% - 4 * 18px) / 5); }
+}
+@media (min-width: 801px) and (max-width: 1199px){
+  .product-grid:has(> :nth-child(5)) > *{ flex-basis: calc((100% - 2 * 24px) / 3); }
 }
 
 /* Feature / trust cards */

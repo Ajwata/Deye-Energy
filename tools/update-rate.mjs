@@ -50,6 +50,11 @@ function parseRate(html) {
 }
 
 const previous = JSON.parse(fs.readFileSync(RATE_FILE, 'utf8'));
+// The shop can fix its own rate: then the bank's rate is not applied
+if (previous.fixed) {
+  console.log(`Fixed rate ${previous.usdSale} in src/rate.json, not updating from KredoBank.`);
+  process.exit(0);
+}
 const { status, text } = await fetchWithCookies(SOURCE_URL);
 if (status !== 200) throw new Error(`KredoBank answered HTTP ${status}`);
 const { sale, buy, date } = parseRate(text);
